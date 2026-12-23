@@ -39,24 +39,22 @@
 
 ## Requirements & Installation
 
-### Prerequisites
-- **[Node.js (LTS)](https://nodejs.org/)** — Required to install dependencies and run Electron.  
-  Download from **https://nodejs.org/** before launching.
+### Option 1: Portable Executable (No Setup Required)
+1. Download or clone this repository.
+2. Double-click **`Gobify V2.exe`** at the project root — no Node.js installation required.
+3. Open **Settings → General & Library** and add your local music folder(s).
 
-### Quick Start (Windows)
-1. Clone or download this repository.
-2. Launch **`start.bat`** (or **`Gobify V2.lnk`**):
+### Option 2: Run from Source (`start.bat` / CLI)
+- **Prerequisite**: **[Node.js (LTS)](https://nodejs.org/)** — Download from **https://nodejs.org/** before launching from source.
+1. Launch **`start.bat`** (automatically installs dependencies on first launch and opens the live debug console):
    ```bat
    start.bat
    ```
-   `start.bat` automatically installs npm dependencies on first launch and opens the app alongside its live debug console.
-3. Open **Settings → General & Library** and add your local music folder(s).
-
-### Manual CLI Launch
-```bash
-npm install
-npm start
-```
+2. Or run manually via CLI:
+   ```bash
+   npm install
+   npm start
+   ```
 
 ---
 
