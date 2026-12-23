@@ -1,0 +1,6 @@
+2.57.7
+
+Files containing version numbers:
+1. package.json ("version": "2.57.7")
+2. version_info.txt (2.57.7)
+3. src/renderer/index.html (#app-version, dynamically synced via app.getVersion())

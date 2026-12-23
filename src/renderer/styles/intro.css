@@ -1,0 +1,284 @@
+/* Yaki Studio 3-Phase Opening Sequence (Calibrate -> Forge -> Aperture) */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050506;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.35s ease-out 0.45s;
+}
+
+.intro-overlay.is-aperture {
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+.intro-overlay.is-aperture .intro-canvas {
+  opacity: 0;
+}
+
+/* Split-Aperture Shutters (opaque until they slide open to reveal the app) */
+.intro-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #050506;
+  pointer-events: none;
+  z-index: 20;
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-shutter-top {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  transform: translateY(0%);
+}
+
+.intro-shutter-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  transform: translateY(0%);
+}
+
+.intro-overlay.is-calibrate .intro-shutter,
+.intro-overlay.is-forge .intro-shutter {
+  background: transparent;
+}
+
+.intro-overlay.is-aperture .intro-shutter {
+  background: #050506;
+}
+
+.intro-overlay.is-aperture .intro-shutter-top {
+  transform: translateY(-100%);
+}
+
+.intro-overlay.is-aperture .intro-shutter-bottom {
+  transform: translateY(100%);
+}
+
+/* Corner Calibration Brackets */
+.intro-hud {
+  position: absolute;
+  inset: 28px;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.intro-overlay.is-ready .intro-hud {
+  opacity: 0.6;
+  transform: scale(1);
+}
+
+.intro-overlay.is-aperture .intro-hud {
+  opacity: 0;
+}
+
+.intro-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(255, 255, 255, 0.5);
+  border-style: solid;
+  border-width: 0;
+}
+.intro-corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.intro-corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.intro-corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.intro-corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.intro-hud-label {
+  position: absolute;
+  top: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+.intro-hud-left { left: 16px; }
+.intro-hud-right {
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.22em;
+}
+
+.intro-dot {
+  width: 6px;
+  height: 6px;
+  background: #34d399;
+  animation: introPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes introPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+/* Center Forge Stage */
+.intro-center {
+  position: relative;
+  z-index: 12;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.intro-ring {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  transform: scale(0.35) rotate(45deg);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+}
+
+.intro-overlay.is-calibrate .intro-ring {
+  transform: scale(0.85) rotate(45deg);
+  opacity: 0.35;
+}
+
+.intro-overlay.is-forge .intro-ring {
+  transform: scale(1) rotate(0deg);
+  opacity: 0.7;
+}
+
+.intro-overlay.is-aperture .intro-ring {
+  transform: scale(2.2) rotate(-15deg);
+  opacity: 0;
+}
+
+.intro-forge-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.4s ease;
+}
+
+.intro-overlay.is-forge .intro-forge-box {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.intro-overlay.is-aperture .intro-forge-box {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(8px);
+}
+
+.intro-monogram {
+  margin-bottom: 18px;
+  width: 78px;
+  height: 54px;
+  background: #f5f5f7;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 32px var(--accent, rgba(229, 9, 20, 0.45));
+}
+
+.intro-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(54px, 10vw, 118px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.intro-letter-wrap {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.intro-letter {
+  display: inline-block;
+  transform: translateY(108%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-overlay.is-forge .intro-letter,
+.intro-overlay.is-aperture .intro-letter {
+  transform: translateY(0%);
+}
+
+.intro-divider {
+  margin-top: 16px;
+  height: 2px;
+  width: 260px;
+  background: linear-gradient(90deg, transparent, var(--accent, #e50914), #ffffff, transparent);
+  transform: scaleX(0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+}
+
+.intro-overlay.is-forge .intro-divider {
+  transform: scaleX(1);
+}
+
+.intro-subtitle {
+  margin-top: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.42em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.intro-tagline {
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: rgba(255, 255, 255, 0.48);
+  text-transform: uppercase;
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}

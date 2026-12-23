@@ -1,0 +1,592 @@
+/* ==========================================================================
+   GOBIFY V2 — STRUCTURAL & WIDGET SKINS (data-skin="...")
+   ========================================================================== */
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tardisBeacon {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.4), 0 0 18px rgba(56, 189, 248, 0.5); }
+  50% { box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 34px rgba(56, 189, 248, 0.95); }
+}
+
+.vinyl-spindle {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   0. GOBIFY CLASSIC V1 (Exact V1 Layout Structure: Full Playlist Grid Home,
+      Rounded Green Sidebar Pills, & Rounded Box Player Controls)
+   -------------------------------------------------------------------------- */
+[data-skin="gobify-v1"] {
+  --bg-oled: #050505;
+  --surface-panel: #050505;
+  --surface-card: #0b0b0d;
+  --surface-card-hover: #141418;
+  --text-primary: #f0f0f0;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent: #22c55e;
+  --accent-secondary: #16a34a;
+}
+[data-skin="gobify-v1"] .app-shell {
+  padding: 0;
+  gap: 0;
+  grid-template-rows: 38px 1fr 88px;
+  background: #050505;
+}
+[data-skin="gobify-v1"] .workspace {
+  padding: 0;
+  gap: 0;
+  grid-template-columns: 256px 1fr;
+}
+[data-skin="gobify-v1"] .titlebar {
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #050505;
+}
+[data-skin="gobify-v1"] .panel {
+  border-radius: 0;
+  border: none !important;
+  background: #050505;
+}
+[data-skin="gobify-v1"] .panel::before { display: none !important; }
+[data-skin="gobify-v1"] .panel[data-panel="sidebar"] {
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+[data-skin="gobify-v1"] .panel[data-panel="player"] {
+  border-top: none !important;
+  background: #050505;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.75);
+}
+[data-skin="gobify-v1"] .panel[data-panel="player"] .panel-scrim {
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.42) 32%, rgba(5, 5, 5, 0.82) 100%);
+}
+
+/* V1 Home = Pure Full-Screen Playlists Grid (no hero, no stats, no recents) */
+[data-skin="gobify-v1"] #view-home .hero-deck,
+[data-skin="gobify-v1"] #view-home .hero-telemetry,
+[data-skin="gobify-v1"] #view-home .h-scroll-row,
+[data-skin="gobify-v1"] #view-home .section-title {
+  display: none !important;
+}
+[data-skin="gobify-v1"] #view-home #home-playlists {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+}
+
+/* V1 Cards */
+[data-skin="gobify-v1"] .track-card,
+[data-skin="gobify-v1"] .playlist-hero,
+[data-skin="gobify-v1"] .glass-box {
+  border-radius: 12px;
+  clip-path: none;
+  background: #0c0c0f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 12px;
+}
+[data-skin="gobify-v1"] .track-card:hover {
+  border-color: var(--accent);
+  background: #121216;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+[data-skin="gobify-v1"] .track-card-art,
+[data-skin="gobify-v1"] .song-thumb,
+[data-skin="gobify-v1"] .player-art,
+[data-skin="gobify-v1"] .playlist-hero-art {
+  border-radius: 8px;
+}
+
+/* V1 Sidebar Nav & Playlist Pills */
+[data-skin="gobify-v1"] .nav-item {
+  border-radius: 8px;
+  border: none;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+[data-skin="gobify-v1"] .nav-item.active {
+  background: rgba(255, 255, 255, 0.09);
+  border-left: none;
+  color: #ffffff;
+}
+[data-skin="gobify-v1"] .sidebar-pl-item {
+  border-radius: 8px;
+  border: none;
+  padding: 6px 10px;
+}
+[data-skin="gobify-v1"] .sidebar-pl-item.active {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* V1 Player Bar Rounded Control Boxes */
+[data-skin="gobify-v1"] .transport-btns .icon-btn,
+[data-skin="gobify-v1"] .transport-btns .play-btn,
+[data-skin="gobify-v1"] .player-right .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  clip-path: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #e4e4e7;
+}
+[data-skin="gobify-v1"] .transport-btns .icon-btn:hover,
+[data-skin="gobify-v1"] .transport-btns .play-btn:hover,
+[data-skin="gobify-v1"] .player-right .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  transform: none;
+}
+[data-skin="gobify-v1"] .transport-btns .icon-btn.active,
+[data-skin="gobify-v1"] .player-right .icon-btn.active {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+[data-skin="gobify-v1"] .btn-primary {
+  border-radius: 6px;
+  clip-path: none;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   1. MECHA FRAME (Fused Zero-Gap HUD)
+   -------------------------------------------------------------------------- */
+[data-skin="mecha-frame"] .app-shell {
+  grid-template-rows: 38px 1fr 80px;
+  gap: 0;
+  padding: 0;
+  background: #000000;
+}
+[data-skin="mecha-frame"] .titlebar {
+  height: 38px;
+  border: none;
+  background: linear-gradient(90deg, rgba(22, 22, 30, 0.98) 0%, rgba(8, 8, 12, 0.96) 45%, rgba(6, 6, 9, 0.98) 100%);
+  border-bottom: 2px solid var(--accent);
+}
+[data-skin="mecha-frame"] .workspace { grid-template-columns: 276px 1fr; gap: 0; }
+[data-skin="mecha-frame"] .workspace.lyrics-open { grid-template-columns: 276px 1fr 348px; }
+[data-skin="mecha-frame"] .panel[data-panel="sidebar"] { border-radius: 0; border-right: 1px solid rgba(255, 255, 255, 0.14); }
+[data-skin="mecha-frame"] .panel[data-panel="main"] { border-radius: 0; }
+[data-skin="mecha-frame"] .panel[data-panel="player"] {
+  border-radius: 0;
+  border-top: 2px solid var(--accent);
+  background: linear-gradient(90deg, rgba(20, 20, 28, 0.98) 0%, rgba(8, 8, 12, 0.96) 55%);
+}
+[data-skin="mecha-frame"] .track-card,
+[data-skin="mecha-frame"] .hero-deck {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  border-radius: 0;
+}
+[data-skin="mecha-frame"] .btn-primary,
+[data-skin="mecha-frame"] .play-btn {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. CYBER HEX (Hexagonal Cards + Diamond Play Button)
+   -------------------------------------------------------------------------- */
+[data-skin="cyber-hex"] .app-shell,
+[data-skin="cyber-hex"] .workspace { padding: 0; gap: 0; }
+[data-skin="cyber-hex"] .titlebar { border: none; border-bottom: 2px solid var(--accent); }
+[data-skin="cyber-hex"] .panel[data-panel="sidebar"] { border-radius: 0; border-right: 2px solid rgba(255, 255, 255, 0.14); }
+[data-skin="cyber-hex"] .panel[data-panel="player"] { border-radius: 0; border-top: 2px solid var(--accent); }
+[data-skin="cyber-hex"] .track-card {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+[data-skin="cyber-hex"] .play-btn {
+  width: 44px;
+  height: 44px;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* --------------------------------------------------------------------------
+   3. COMMAND BRIDGE (Top-Deck Player + Right-Side Sidebar)
+   -------------------------------------------------------------------------- */
+[data-skin="command-bridge"] .app-shell {
+  padding: 0;
+  gap: 0;
+  grid-template-rows: 38px 80px 1fr;
+}
+[data-skin="command-bridge"] .panel[data-panel="player"] {
+  grid-row: 2;
+  border-radius: 0;
+  border-bottom: 2px solid var(--accent);
+}
+[data-skin="command-bridge"] .workspace {
+  grid-row: 3;
+  gap: 0;
+  grid-template-columns: 1fr 276px;
+}
+[data-skin="command-bridge"] .workspace.lyrics-open { grid-template-columns: 340px 1fr 276px; }
+[data-skin="command-bridge"] .panel[data-panel="sidebar"] { order: 3; border-radius: 0; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+[data-skin="command-bridge"] .panel[data-panel="main"] { order: 2; border-radius: 0; }
+[data-skin="command-bridge"] .panel[data-panel="lyrics"] { order: 1; border-radius: 0; border-right: 1px solid rgba(255, 255, 255, 0.14); }
+
+/* --------------------------------------------------------------------------
+   4. FLOATING DOCK (Floating Pill Dock + Glass Islands)
+   -------------------------------------------------------------------------- */
+[data-skin="floating-dock"] .app-shell {
+  padding: 14px 18px;
+  gap: 14px;
+  grid-template-rows: 38px 1fr 78px;
+}
+[data-skin="floating-dock"] .titlebar {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  border-radius: 999px;
+  border-left: 1px solid var(--border-static);
+  padding: 0 18px;
+  background: rgba(14, 14, 20, 0.65);
+  backdrop-filter: blur(22px);
+}
+[data-skin="floating-dock"] .panel {
+  border-radius: 20px;
+  background: rgba(14, 14, 20, 0.54);
+  backdrop-filter: blur(24px);
+}
+[data-skin="floating-dock"] .panel[data-panel="player"] {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  border-radius: 999px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+}
+[data-skin="floating-dock"] .track-card,
+[data-skin="floating-dock"] .hero-deck,
+[data-skin="floating-dock"] .playlist-hero,
+[data-skin="floating-dock"] .glass-box,
+[data-skin="floating-dock"] .stat-card { border-radius: 16px; }
+[data-skin="floating-dock"] .btn-primary,
+[data-skin="floating-dock"] .play-btn { border-radius: 999px; }
+
+/* --------------------------------------------------------------------------
+   5. SLEEK OLED (Clean Minimal Classic)
+   -------------------------------------------------------------------------- */
+[data-skin="sleek-oled"] .panel { border-radius: 10px; }
+[data-skin="sleek-oled"] .track-card,
+[data-skin="sleek-oled"] .btn-primary,
+[data-skin="sleek-oled"] .play-btn,
+[data-skin="sleek-oled"] .hero-deck,
+[data-skin="sleek-oled"] .playlist-hero { clip-path: none; border-radius: 8px; }
+[data-skin="sleek-oled"] .track-card-art,
+[data-skin="sleek-oled"] .song-thumb,
+[data-skin="sleek-oled"] .player-art,
+[data-skin="sleek-oled"] .hero-art,
+[data-skin="sleek-oled"] .playlist-hero-art { border-radius: 6px; }
+
+/* --------------------------------------------------------------------------
+   6. MS-DOS CRT TERMINAL (Horizontal Top Menu Bar + Phosphor Scanlines)
+   -------------------------------------------------------------------------- */
+[data-skin="dos-terminal"] {
+  --bg-oled: #020804;
+  --surface-panel: #030d06;
+  --surface-card: #041208;
+  --surface-card-hover: #082010;
+  --text-primary: #33ff66;
+  --text-secondary: #22aa44;
+  --text-muted: #15682a;
+  --accent: #33ff66;
+  --accent-secondary: #ffb000;
+  --font-sans: 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+[data-skin="dos-terminal"] .app-shell { padding: 4px; gap: 2px; grid-template-rows: 34px 1fr 78px; }
+[data-skin="dos-terminal"] .workspace {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: 46px 1fr;
+  gap: 2px;
+}
+[data-skin="dos-terminal"] .workspace.lyrics-open {
+  grid-template-columns: 1fr 340px !important;
+  grid-template-rows: 46px 1fr;
+}
+[data-skin="dos-terminal"] .panel[data-panel="sidebar"] {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+}
+[data-skin="dos-terminal"] .panel[data-panel="sidebar"] .panel-content {
+  flex-direction: row;
+  align-items: center;
+  padding: 0 8px;
+}
+[data-skin="dos-terminal"] .sidebar-nav {
+  flex-direction: row;
+  padding: 0;
+  gap: 4px;
+}
+[data-skin="dos-terminal"] .nav-section-label,
+[data-skin="dos-terminal"] .sidebar-playlists-header,
+[data-skin="dos-terminal"] .sidebar-playlists-list { display: none; }
+[data-skin="dos-terminal"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.24) 0px, rgba(0, 0, 0, 0.24) 1px, transparent 1px, transparent 3px);
+}
+[data-skin="dos-terminal"] .panel,
+[data-skin="dos-terminal"] .titlebar,
+[data-skin="dos-terminal"] .track-card,
+[data-skin="dos-terminal"] .glass-box,
+[data-skin="dos-terminal"] .hero-deck,
+[data-skin="dos-terminal"] .btn,
+[data-skin="dos-terminal"] .play-btn {
+  border-radius: 0 !important;
+  clip-path: none !important;
+  border: 2px double #33ff66 !important;
+}
+[data-skin="dos-terminal"] .panel::before { display: none !important; }
+[data-skin="dos-terminal"] .play-btn { background: #33ff66; color: #020804; }
+
+/* --------------------------------------------------------------------------
+   7. STUDIO RACK 19" (Fused Gunmetal Rack + Recessed Green LCD Readouts)
+   -------------------------------------------------------------------------- */
+[data-skin="studio-rack"] .app-shell,
+[data-skin="studio-rack"] .workspace { padding: 0; gap: 0; }
+[data-skin="studio-rack"] .panel,
+[data-skin="studio-rack"] .titlebar,
+[data-skin="studio-rack"] .track-card,
+[data-skin="studio-rack"] .glass-box,
+[data-skin="studio-rack"] .playlist-hero,
+[data-skin="studio-rack"] .hero-deck {
+  border-radius: 0;
+  background: linear-gradient(180deg, #17181f 0%, #0a0b0e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.9);
+}
+[data-skin="studio-rack"] .player-now,
+[data-skin="studio-rack"] .seek-row,
+[data-skin="studio-rack"] .playlist-stats-box {
+  background: #030906;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.14);
+}
+[data-skin="studio-rack"] .icon-btn,
+[data-skin="studio-rack"] .play-btn,
+[data-skin="studio-rack"] .btn {
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   8. STEAMPUNK CLOCKWORK (Rotating Brass Gear Art + Cathedral Arches)
+   -------------------------------------------------------------------------- */
+[data-skin="steampunk-brass"] {
+  --bg-oled: #0d0704;
+  --surface-panel: rgba(22, 13, 8, 0.94);
+  --surface-card: rgba(34, 20, 12, 0.88);
+  --surface-card-hover: rgba(50, 29, 17, 0.96);
+  --text-primary: #f6e6c9;
+  --text-secondary: #c9a678;
+  --text-muted: #846542;
+  --accent: #d49b38;
+  --accent-secondary: #b85d28;
+  --font-sans: Georgia, 'Times New Roman', serif;
+}
+[data-skin="steampunk-brass"] .app-shell,
+[data-skin="steampunk-brass"] .workspace { padding: 4px; gap: 4px; }
+[data-skin="steampunk-brass"] .panel,
+[data-skin="steampunk-brass"] .titlebar {
+  border-radius: 16px 4px 16px 4px;
+  border: 2px solid #9c6b27 !important;
+  box-shadow: inset 0 0 22px rgba(212, 155, 56, 0.14);
+}
+[data-skin="steampunk-brass"] .track-card {
+  border-radius: 50% 50% 6px 6px / 20px 20px 6px 6px;
+  border: 1px solid #8a5c22;
+}
+[data-skin="steampunk-brass"] .player-art {
+  border-radius: 999px;
+  border: 3px dashed #d49b38;
+  padding: 2px;
+}
+[data-skin="steampunk-brass"] body.is-playing .player-art {
+  animation: vinylSpin 14s linear infinite;
+}
+[data-skin="steampunk-brass"] .play-btn {
+  border-radius: 999px;
+  background: radial-gradient(circle, #f5d386 0%, #9c661c 100%);
+  color: #160c05;
+  border: 2px solid #f5d386;
+}
+
+/* --------------------------------------------------------------------------
+   9. HEAVY ROCK STAGE (Marshall Amp Head Bottom + Right Sidebar + Grille)
+   -------------------------------------------------------------------------- */
+[data-skin="rock-metal"] {
+  --bg-oled: #050506;
+  --surface-panel: rgba(12, 12, 14, 0.95);
+  --surface-card: rgba(20, 20, 24, 0.92);
+  --surface-card-hover: rgba(38, 16, 18, 0.96);
+  --text-primary: #ffffff;
+  --text-secondary: #b4b4be;
+  --text-muted: #686872;
+  --accent: #ff1e1e;
+  --accent-secondary: #eab308;
+}
+[data-skin="rock-metal"] .app-shell,
+[data-skin="rock-metal"] .workspace { padding: 0; gap: 0; }
+[data-skin="rock-metal"] .workspace { grid-template-columns: 1fr 276px; }
+[data-skin="rock-metal"] .workspace.lyrics-open { grid-template-columns: 340px 1fr 276px; }
+[data-skin="rock-metal"] .panel[data-panel="sidebar"] { order: 3; border-left: 2px solid #eab308; }
+[data-skin="rock-metal"] .panel[data-panel="main"] {
+  order: 2;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 6px 6px;
+}
+[data-skin="rock-metal"] .panel[data-panel="lyrics"] { order: 1; }
+[data-skin="rock-metal"] .panel[data-panel="player"] {
+  border-top: 4px solid #eab308;
+  background: linear-gradient(180deg, #b88b18 0%, #7d5b0c 14%, #101014 16%);
+}
+[data-skin="rock-metal"] .track-card {
+  border-radius: 0;
+  border-left: 4px solid #ff1e1e;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+[data-skin="rock-metal"] .play-btn { background: #ff1e1e; color: #ffffff; border: 2px solid #eab308; }
+
+/* --------------------------------------------------------------------------
+   10. DOCTOR UNKNOWN (Time-Box Trim + Pulsing Beacon + Orbital Art)
+   -------------------------------------------------------------------------- */
+[data-skin="tardis-whovian"] {
+  --bg-oled: #010914;
+  --surface-panel: rgba(2, 22, 46, 0.92);
+  --surface-card: rgba(4, 34, 68, 0.82);
+  --surface-card-hover: rgba(8, 52, 98, 0.92);
+  --text-primary: #f0f8ff;
+  --text-secondary: #93c5fd;
+  --text-muted: #4b78a8;
+  --accent: #38bdf8;
+  --accent-secondary: #fbbf24;
+}
+[data-skin="tardis-whovian"] .app-shell,
+[data-skin="tardis-whovian"] .workspace { padding: 0; gap: 0; }
+[data-skin="tardis-whovian"] .titlebar {
+  background: #001a38;
+  border: none;
+  border-bottom: 3px solid #f0f8ff;
+}
+[data-skin="tardis-whovian"] .panel {
+  border-radius: 0;
+  border: 2px solid #0e4a80 !important;
+  box-shadow: inset 0 0 26px rgba(56, 189, 248, 0.14);
+}
+[data-skin="tardis-whovian"] .hero-art,
+[data-skin="tardis-whovian"] .playlist-hero-art,
+[data-skin="tardis-whovian"] .player-art {
+  border-radius: 999px;
+  border: 2px solid #fbbf24;
+  animation: tardisBeacon 3s ease-in-out infinite;
+}
+[data-skin="tardis-whovian"] .play-btn {
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #010914;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   11. VINYL LOUNGE (Spinning Turntable Record Overlapping Bottom-Left UI!)
+   -------------------------------------------------------------------------- */
+[data-skin="vinyl-lounge"] {
+  --bg-oled: #090806;
+  --surface-panel: rgba(18, 15, 11, 0.95);
+  --surface-card: rgba(28, 23, 17, 0.9);
+  --surface-card-hover: rgba(42, 34, 24, 0.96);
+  --text-primary: #faf3e0;
+  --text-secondary: #c7b89c;
+  --text-muted: #7b6e58;
+  --accent: #f59e0b;
+  --accent-secondary: #d97706;
+}
+[data-skin="vinyl-lounge"] .app-shell,
+[data-skin="vinyl-lounge"] .workspace { padding: 0; gap: 0; }
+[data-skin="vinyl-lounge"] .panel[data-panel="player"] {
+  overflow: visible !important;
+  z-index: 30;
+  border-top: 2px solid var(--accent);
+}
+[data-skin="vinyl-lounge"] .panel[data-panel="player"] .panel-content {
+  overflow: visible !important;
+}
+[data-skin="vinyl-lounge"] .player-now {
+  position: relative;
+  width: 310px;
+}
+[data-skin="vinyl-lounge"] .player-art {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-top: -36px;
+  border-radius: 999px;
+  padding: 26px;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #141414 0px,
+      #141414 2px,
+      #22201d 3px,
+      #101010 5px
+    );
+  border: 2px solid var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(245, 158, 11, 0.25);
+  z-index: 35;
+}
+[data-skin="vinyl-lounge"] .player-art img {
+  border-radius: 999px;
+  border: 2px solid #090806;
+}
+[data-skin="vinyl-lounge"] body.is-playing .player-art {
+  animation: vinylSpin 5s linear infinite;
+}
+[data-skin="vinyl-lounge"] .vinyl-spindle {
+  display: block;
+  position: absolute;
+  left: 51px;
+  top: -36px;
+  margin-top: 51px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #090806;
+  border: 2px solid var(--accent);
+  z-index: 40;
+  pointer-events: none;
+}
+[data-skin="vinyl-lounge"] .track-card { border-radius: 0 20px 0 20px; }
+[data-skin="vinyl-lounge"] .play-btn { border-radius: 999px; background: var(--accent); color: #090806; }
+
+/* Global Border Mode "None" Override (beats skin-specific border rules) */
+html[data-border-mode="none"] .panel,
+html[data-border-mode="none"][data-skin] .panel,
+html[data-border-mode="none"] .panel[data-panel],
+html[data-border-mode="none"][data-skin] .panel[data-panel],
+html[data-border-mode="none"] .titlebar,
+html[data-border-mode="none"][data-skin] .titlebar {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-border-mode="none"] .panel::before,
+html[data-border-mode="none"][data-skin] .panel::before {
+  display: none !important;
+}
+
+html[data-border-mode="none"] .nav-btn.active,
+html[data-border-mode="none"] .track-card:hover,
+html[data-border-mode="none"] .song-row.playing {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

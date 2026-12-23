@@ -1,0 +1,49 @@
+{
+  "name": "gobify-v2-desktop",
+  "version": "2.57.7",
+  "name_pretty": "Gobify V2",
+  "description": "Modular OLED-first local music player with dynamic themes, 10-band EQ, and WebGL2 visuals.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.yakistudio.gobifyv2",
+    "productName": "Gobify V2",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "skins/**/*",
+      "visualizers/**/*",
+      "LOCK/.gitkeep",
+      "!LOCK/KEY/**",
+      "!changelog.txt",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "music-metadata": "^10.6.3"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

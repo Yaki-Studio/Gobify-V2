@@ -1,0 +1,136 @@
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderSpin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* ==========================================================================
+   UI Style Variants (data-ui-style on <html>)
+   ========================================================================== */
+
+/* 1. Sleek OLED (Clean minimal V1-inspired) */
+[data-ui-style="sleek-oled"] .panel {
+  border-radius: 10px;
+}
+[data-ui-style="sleek-oled"] .track-card,
+[data-ui-style="sleek-oled"] .btn-primary,
+[data-ui-style="sleek-oled"] .play-btn,
+[data-ui-style="sleek-oled"] .hero-deck {
+  clip-path: none;
+  border-radius: 8px;
+}
+[data-ui-style="sleek-oled"] .track-card-art,
+[data-ui-style="sleek-oled"] .song-thumb,
+[data-ui-style="sleek-oled"] .player-art,
+[data-ui-style="sleek-oled"] .hero-art {
+  border-radius: 6px;
+}
+
+/* 2. Sharp Edged (Chamfered industrial) */
+[data-ui-style="sharp-edged"] .panel {
+  border-radius: 0;
+}
+[data-ui-style="sharp-edged"] .track-card,
+[data-ui-style="sharp-edged"] .hero-deck {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  border-radius: 0;
+}
+[data-ui-style="sharp-edged"] .btn-primary,
+[data-ui-style="sharp-edged"] .play-btn {
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  border-radius: 0;
+}
+
+/* 3. Glass Float (Translucent frosted panels) */
+[data-ui-style="glass-float"] .panel {
+  border-radius: 16px;
+  background: rgba(12, 12, 18, 0.58);
+  backdrop-filter: blur(22px);
+}
+[data-ui-style="glass-float"] .track-card,
+[data-ui-style="glass-float"] .hero-deck,
+[data-ui-style="glass-float"] .glass-box,
+[data-ui-style="glass-float"] .stat-card {
+  clip-path: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+[data-ui-style="glass-float"] .btn-primary,
+[data-ui-style="glass-float"] .play-btn {
+  clip-path: none;
+  border-radius: 999px;
+}
+[data-ui-style="glass-float"] .track-card-art,
+[data-ui-style="glass-float"] .song-thumb,
+[data-ui-style="glass-float"] .player-art,
+[data-ui-style="glass-float"] .hero-art {
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   Border Animation Modes (data-border-mode on <html>)
+   ========================================================================== */
+[data-border-mode="none"] .panel {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-border-mode="none"] .panel::before {
+  display: none !important;
+}
+
+[data-border-mode="none"] .titlebar {
+  border: none !important;
+}
+
+[data-border-mode="static"] .panel {
+  border: 1px solid var(--border-static);
+}
+
+[data-border-mode="animated"] .panel,
+[data-border-mode="beat"] .panel {
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+}
+
+[data-border-mode="animated"] .panel::before,
+[data-border-mode="beat"] .panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    var(--accent) 65deg,
+    var(--accent-secondary) 140deg,
+    transparent 220deg,
+    rgba(255, 255, 255, 0.25) 300deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  animation: borderSpin var(--border-speed) linear infinite;
+  opacity: 0.72;
+}
+
+[data-border-mode="beat"] .panel::before {
+  opacity: calc(0.38 + var(--beat-energy) * 0.62);
+}
+
+[data-border-mode="beat"] .panel {
+  box-shadow: inset 0 0 calc(4px + var(--beat-energy) * 18px) rgba(229, 9, 20, calc(var(--beat-energy) * 0.2));
+}

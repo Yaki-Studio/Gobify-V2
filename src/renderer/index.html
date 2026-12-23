@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" data-border-mode="animated" data-ui-style="sleek-oled">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gobify V2</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/themes.css" />
+  <link rel="stylesheet" href="styles/skins.css" />
+  <link rel="stylesheet" href="styles/intro.css" />
+</head>
+<body>
+  <!-- Yaki Studio 3-Phase Opening Sequence -->
+  <div id="intro-overlay" class="intro-overlay" role="presentation">
+    <canvas id="intro-canvas" class="intro-canvas"></canvas>
+    <div class="intro-shutter intro-shutter-top"></div>
+    <div class="intro-shutter intro-shutter-bottom"></div>
+
+    <div class="intro-hud">
+      <span class="intro-corner tl"></span>
+      <span class="intro-corner tr"></span>
+      <span class="intro-corner bl"></span>
+      <span class="intro-corner br"></span>
+      <div class="intro-hud-label intro-hud-left">GOBIFY // V2</div>
+      <div class="intro-hud-label intro-hud-right">
+        <span class="intro-dot"></span>
+        <span>AUDIO ENGINE READY</span>
+      </div>
+    </div>
+
+    <div class="intro-center">
+      <div class="intro-ring"></div>
+      <div class="intro-forge-box">
+        <div class="intro-monogram">
+          <span style="color:#070709;">G</span><span style="color:var(--accent, #E50914);">2</span>
+        </div>
+        <div class="intro-wordmark">
+          <span class="intro-letter-wrap"><span class="intro-letter" style="transition-delay:0.00s">G</span></span>
+          <span class="intro-letter-wrap"><span class="intro-letter" style="transition-delay:0.05s">O</span></span>
+          <span class="intro-letter-wrap"><span class="intro-letter" style="transition-delay:0.10s">B</span></span>
+          <span class="intro-letter-wrap"><span class="intro-letter" style="transition-delay:0.15s">I</span></span>
+          <span class="intro-letter-wrap"><span class="intro-letter" style="transition-delay:0.20s">F</span></span>
+          <span class="intro-letter-wrap"><span class="intro-letter" style="transition-delay:0.25s">Y</span></span>
+        </div>
+        <div class="intro-divider"></div>
+        <div id="intro-subtitle" class="intro-subtitle">YAKI STUDIO</div>
+        <div class="intro-tagline">LOSSLESS · EQ · VISUALS</div>
+      </div>
+    </div>
+
+    <div class="intro-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
+  </div>
+
+  <div id="global-backdrop" class="global-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <span class="brand-badge"><span style="color:#070709;">G</span><span style="color:var(--accent);">2</span></span>
+        <span>Gobify</span>
+        <span id="app-version" style="font-family:var(--font-mono);font-size:10px;color:var(--accent);font-weight:700;">v2.11.1</span>
+        <span id="scan-status" style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);font-weight:500;"></span>
+      </div>
+      <div class="titlebar-actions">
+        <button id="btn-yaki-credit" class="yaki-credit-btn" title="Click to hide">made by Yaki Studio</button>
+        <button id="btn-min" class="win-btn" title="Minimize">─</button>
+        <button id="btn-max" class="win-btn" title="Maximize">□</button>
+        <button id="btn-close" class="win-btn close" title="Close">✕</button>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <div id="workspace" class="workspace">
+      <!-- Sidebar -->
+      <aside class="panel" data-panel="sidebar">
+        <div class="panel-bg" id="bg-sidebar"></div>
+        <div class="panel-scrim"></div>
+        <div class="panel-content">
+          <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+              <span>Home</span>
+            </button>
+            <button class="nav-item" data-view="now-playing">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <span>Now Playing</span>
+            </button>
+            <button class="nav-item" data-view="queue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h14M3 18h10M18 14l4 3-4 3v-6z"/></svg>
+              <span>Queue</span>
+            </button>
+            <button class="nav-item" data-view="autoplay">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>Auto Play</span>
+            </button>
+            <button class="nav-item" data-view="songs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span>Songs</span>
+            </button>
+            <button class="nav-item" data-view="visualizer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-6 4 12 3-9 2 6 2-3h4"/></svg>
+              <span>Visualizer</span>
+            </button>
+            <button class="nav-item" data-view="stats">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              <span>Stats</span>
+            </button>
+            <button class="nav-item" data-view="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </button>
+
+            <div class="sidebar-playlists-header">
+              <span class="nav-section-label" style="padding:0;">Playlists</span>
+              <button id="btn-sidebar-new-playlist" class="icon-btn" title="New Playlist" style="width:22px;height:22px;">+</button>
+            </div>
+          </nav>
+
+          <div id="sidebar-playlists-list" class="sidebar-playlists-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Stage -->
+      <main class="panel" data-panel="main">
+        <div class="panel-bg" id="bg-main"></div>
+        <div class="panel-scrim"></div>
+        <div class="panel-content">
+          <div class="main-scroll">
+            <!-- Home View -->
+            <section id="view-home" class="view active">
+              <div id="home-hero" class="hero-deck">
+                <div id="hero-art" class="hero-art">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="hero-kicker">DECK // STANDBY</div>
+                  <div id="hero-title" class="hero-title">GOBIFY AUDIO ENGINE</div>
+                  <div id="hero-sub" class="hero-sub">Ready for playback</div>
+                  <div id="home-stats" class="hero-telemetry"></div>
+                </div>
+                <div id="hero-top-playlists" class="hero-top-playlists"></div>
+              </div>
+
+              <div class="section-title">
+                <span>Recently Played</span>
+                <span id="home-recent-count" class="section-meta"></span>
+              </div>
+              <div id="home-recent" class="h-scroll-row"></div>
+
+              <div class="section-title">
+                <span>Your Playlists</span>
+                <span id="home-playlists-count" class="section-meta"></span>
+              </div>
+              <div id="home-playlists" class="card-grid"></div>
+            </section>
+
+            <!-- Now Playing Stage View -->
+            <section id="view-now-playing" class="view">
+              <div id="np-stage" class="np-stage">
+                <canvas id="np-bg-canvas" class="np-bg-canvas"></canvas>
+                <div class="np-vignette"></div>
+                <canvas id="np-canvas" class="np-canvas"></canvas>
+                <div class="np-top-controls">
+                  <select id="np-shader-select" class="input-select np-shader-select" title="Background Fractal Shader"></select>
+                  <button id="btn-np-shader-cfg" class="btn np-fs-btn" title="Fractal Shader Settings">⚙</button>
+                  <button id="btn-np-fullscreen" class="btn np-fs-btn" title="Fullscreen Now Playing">⛶</button>
+                </div>
+
+                <div id="np-shader-panel" class="np-shader-panel hidden">
+                  <div class="np-shader-panel-head">
+                    <span>NOW PLAYING CONTROLS</span>
+                    <button id="btn-np-shader-reset" class="btn" style="padding:2px 8px;font-size:10px;">Reset</button>
+                  </div>
+                  <div class="bg-slider-row">
+                    <span>Colors</span>
+                    <select id="np-sh-col-source" class="input-select" style="flex:1;font-size:11px;padding:4px 8px;">
+                      <option value="album">Match Album / Song Art</option>
+                      <option value="fractal">Default Fractal Colors</option>
+                      <option value="theme">Theme Accent Colors</option>
+                      <option value="custom">Custom Colors</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--text-secondary);">
+                    <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+                      <input id="np-sh-apply-fractals" type="checkbox" />
+                      <span>Fractals</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+                      <input id="np-sh-apply-bars" type="checkbox" />
+                      <span>Sound Bars</span>
+                    </label>
+                  </div>
+                  <div id="np-sh-custom-colors" style="display:flex;align-items:center;gap:12px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);">
+                      <span>Primary</span>
+                      <input id="np-sh-col1" type="color" value="#ff2a2a" />
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);">
+                      <span>Secondary</span>
+                      <input id="np-sh-col2" type="color" value="#3b82f6" />
+                    </label>
+                  </div>
+                  <div class="ctx-divider" style="margin:2px 0;"></div>
+                  <div class="bg-slider-row">
+                    <span>Reactivity</span>
+                    <input id="np-sh-react" type="range" min="0" max="2.5" step="0.05" />
+                    <span id="np-sh-react-val" class="np-sh-val">1.0x</span>
+                  </div>
+                  <div class="bg-slider-row">
+                    <span>Speed</span>
+                    <input id="np-sh-speed" type="range" min="0.1" max="2.5" step="0.05" />
+                    <span id="np-sh-speed-val" class="np-sh-val">1.0x</span>
+                  </div>
+                  <div class="bg-slider-row">
+                    <span>Scale</span>
+                    <input id="np-sh-scale" type="range" min="0.5" max="2.0" step="0.05" />
+                    <span id="np-sh-scale-val" class="np-sh-val">1.0x</span>
+                  </div>
+                  <div class="bg-slider-row">
+                    <span>Brightness</span>
+                    <input id="np-sh-bright" type="range" min="0.2" max="1.5" step="0.05" />
+                    <span id="np-sh-bright-val" class="np-sh-val">78%</span>
+                  </div>
+                </div>
+
+                <div class="np-center">
+                  <div class="np-vinyl-wrap">
+                    <div id="np-vinyl" class="np-vinyl">
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </div>
+                    <div class="np-spindle"></div>
+                  </div>
+                  <div class="np-meta">
+                    <div class="np-kicker">NOW PLAYING</div>
+                    <div id="np-title" class="np-title">Nothing Playing</div>
+                    <div id="np-sub" class="np-sub">Select a track to start</div>
+                    <div id="np-lyric-preview" class="np-lyric-preview"></div>
+                  </div>
+                </div>
+
+                <!-- 20-Second "Next Playing" Slide-Up Pill -->
+                <div id="np-next-pill" class="np-next-pill">
+                  <div id="np-next-art" class="np-next-art">🎵</div>
+                  <div style="min-width:0;">
+                    <div class="np-next-kicker">NEXT PLAYING</div>
+                    <div id="np-next-title" class="np-next-title">Track</div>
+                    <div id="np-next-artist" class="np-next-artist">Artist</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Songs View -->
+            <section id="view-songs" class="view">
+              <div class="section-title" style="gap:10px;flex-wrap:wrap;">
+                <span>All Local Songs</span>
+                <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+                  <div class="search-box" style="width:240px;">
+                    <input id="search-input" type="text" placeholder="Filter songs... (Ctrl+F)" />
+                  </div>
+                  <select id="songs-sort-select" class="input-select">
+                    <option value="title">Sort: Title</option>
+                    <option value="artist">Sort: Artist</option>
+                    <option value="album">Sort: Album</option>
+                    <option value="recent">Sort: Recently Added</option>
+                    <option value="duration">Sort: Duration</option>
+                  </select>
+                  <button id="btn-verify-library" class="btn" title="Verify artist & artwork">Verify</button>
+                  <button id="btn-rescan" class="btn" title="Rescan folders">↻</button>
+                  <span id="songs-count" style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);"></span>
+                </div>
+              </div>
+              <div id="songs-artist-spotlight" style="display:none;margin-bottom:14px;"></div>
+              <div id="songs-list" class="song-list"></div>
+            </section>
+
+            <!-- Queue View -->
+            <section id="view-queue" class="view">
+              <div class="section-title">
+                <span>Playback Queue</span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="queue-count" style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);"></span>
+                  <button id="btn-clear-queue" class="btn">Clear Queue</button>
+                </div>
+              </div>
+              <div id="queue-now-playing" style="margin-bottom:18px;"></div>
+              <div class="section-title" style="font-size:11.5px;"><span>Up Next</span></div>
+              <div id="queue-list" class="song-list"></div>
+            </section>
+
+            <!-- Auto Play View -->
+            <section id="view-autoplay" class="view">
+              <div class="section-title">
+                <span>Auto Play Continuation</span>
+                <span id="autoplay-pool-count" class="stats-pill-badge muted">0 TRACKS IN POOL</span>
+              </div>
+              <div class="theme-controls-grid" style="margin-bottom:18px;">
+                <div class="theme-control-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                    <div class="setting-label">Enable Auto Play</div>
+                    <input id="autoplay-queue-enabled" type="checkbox" />
+                  </div>
+                  <div class="setting-desc">Automatically continue playing from selected playlists when your current queue or playlist ends</div>
+                </div>
+                <div class="theme-control-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                    <div class="setting-label">Shuffle Auto Play Tracks</div>
+                    <input id="autoplay-queue-shuffle" type="checkbox" />
+                  </div>
+                  <div class="setting-desc">Randomize tracks pulled from your selected continuation playlists</div>
+                </div>
+              </div>
+              <div class="section-title" style="font-size:12px;gap:10px;">
+                <span>Select Playlists for Auto Play</span>
+                <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+                  <button id="btn-autoplay-select-all" class="btn" style="padding:4px 10px;font-size:11px;">Add All</button>
+                  <button id="btn-autoplay-clear-all" class="btn" style="padding:4px 10px;font-size:11px;">Clear All</button>
+                </div>
+              </div>
+              <div id="autoplay-playlists-grid" class="card-grid"></div>
+            </section>
+
+            <!-- Playlists View (Rich V1-Style Header + Stats + Tracklist) -->
+            <section id="view-playlists" class="view">
+              <div id="playlist-hero" class="playlist-hero">
+                <div id="playlist-hero-art" class="playlist-hero-art">💿</div>
+                <div class="playlist-hero-info">
+                  <div class="playlist-hero-kicker">COLLECTION</div>
+                  <div id="playlist-hero-title" class="playlist-hero-title">Favorites</div>
+                  <div class="playlist-hero-meta-row">
+                    <span id="playlist-hero-count" class="playlist-hero-count">0 TRACKS</span>
+                    <span class="pl-meta-dot">•</span>
+                    <span class="pl-inline-stat"><b id="pl-stat-time">0m</b> runtime</span>
+                    <span class="pl-meta-dot">•</span>
+                    <span class="pl-inline-stat"><b id="pl-stat-plays">0</b> plays</span>
+                    <span class="pl-meta-dot">•</span>
+                    <span class="pl-inline-stat"><b id="pl-stat-avg">0.0</b> avg</span>
+                  </div>
+                  <div id="playlist-featuring" class="playlist-featuring"></div>
+                  <div class="playlist-hero-actions">
+                    <button id="btn-play-playlist" class="btn btn-primary">▶ Play All</button>
+                    <button id="btn-shuffle-playlist" class="btn">Shuffle</button>
+                    <button id="btn-download-playlist-online" class="btn" style="display:none;">⬇ Download All</button>
+                  </div>
+                </div>
+              </div>
+              <div id="playlist-tracks" class="song-list"></div>
+            </section>
+
+            <!-- Artist View -->
+            <section id="view-artist" class="view">
+              <div class="playlist-hero">
+                <div id="artist-hero-art" class="playlist-hero-art">🎤</div>
+                <div class="playlist-hero-info">
+                  <div class="hero-kicker">VERIFIED ARTIST</div>
+                  <div id="artist-hero-name" class="playlist-hero-title">Artist</div>
+                  <div id="artist-hero-meta" class="playlist-hero-count">Loading catalog...</div>
+                  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                    <button id="btn-play-artist" class="btn btn-primary">▶ Play Local Tracks</button>
+                    <button id="btn-play-artist-all" class="btn" style="display:none;">▶ Play All Tracks</button>
+                    <button id="btn-download-artist-all" class="btn" style="display:none;">⬇ Download All</button>
+                    <button id="btn-rescan-artist" class="btn">↻ Rescan Artist</button>
+                  </div>
+                </div>
+              </div>
+              <div class="section-title"><span>In Your Library</span></div>
+              <div id="artist-local-tracks" class="song-list" style="margin-bottom:24px;"></div>
+
+              <div class="section-title">
+                <span>Discography</span>
+                <button id="btn-artist-download-all" class="btn" style="display:none;">⬇ Download Catalog Tracks</button>
+              </div>
+              <div id="artist-albums-grid" class="discography-strip"></div>
+              <div id="artist-catalog-tracks" class="song-list"></div>
+            </section>
+
+            <!-- Album View (opened from Artist Discography) -->
+            <section id="view-album" class="view">
+              <div class="playlist-hero">
+                <div id="album-hero-art" class="playlist-hero-art">💿</div>
+                <div style="min-width:0;flex:1;">
+                  <div id="album-hero-kicker" class="hero-kicker">ALBUM</div>
+                  <h1 id="album-hero-title" style="font-size:28px;font-weight:800;margin:4px 0 6px;">Album</h1>
+                  <div id="album-hero-meta" style="font-size:12.5px;color:var(--text-secondary);"></div>
+                  <div class="playlist-hero-actions" style="margin-top:12px;">
+                    <button id="btn-album-back" class="btn">← Back to Artist</button>
+                    <button id="btn-album-play" class="btn btn-primary" style="display:none;">▶ Play Album</button>
+                    <button id="btn-album-shuffle" class="btn" style="display:none;">Shuffle</button>
+                    <button id="btn-album-download" class="btn" style="display:none;">⬇ Download Album</button>
+                  </div>
+                </div>
+              </div>
+              <div id="album-tracks-list" class="song-list"></div>
+            </section>
+
+            <!-- Visualizer View -->
+            <section id="view-visualizer" class="view">
+              <div class="section-title">
+                <span>Audio Visualizer</span>
+                <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+                  <select id="viz-mode-select" class="input-select"></select>
+                  <button id="btn-viz-settings" class="btn" title="Visualizer Settings">Settings</button>
+                  <button id="btn-viz-fullscreen" class="btn" title="Fullscreen Visualizer">⛶ Fullscreen</button>
+                </div>
+              </div>
+              <div id="viz-settings-panel" class="glass-box" style="display:none;margin-bottom:12px;">
+                <div class="theme-controls-grid">
+                  <div class="theme-control-card" style="padding:10px 12px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                      <span class="setting-label" style="font-size:12px;">Motion & Reactivity</span>
+                      <button id="btn-viz-reset" class="btn" style="padding:2px 8px;font-size:10px;">Reset</button>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Reactivity</span>
+                      <input id="viz-sens-range" type="range" min="0.2" max="3.0" step="0.1" value="1.0" />
+                      <span id="viz-sens-val" style="font-family:var(--font-mono);width:36px;text-align:right;">1.0x</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Speed</span>
+                      <input id="viz-speed-range" type="range" min="0.1" max="3.0" step="0.1" value="1.0" />
+                      <span id="viz-speed-val" style="font-family:var(--font-mono);width:36px;text-align:right;">1.0x</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Trail Fade</span>
+                      <input id="viz-trail-range" type="range" min="0.06" max="0.55" step="0.02" value="0.25" />
+                      <span id="viz-trail-val" style="font-family:var(--font-mono);width:36px;text-align:right;">0.25</span>
+                    </div>
+                  </div>
+                  <div class="theme-control-card" style="padding:10px 12px;">
+                    <div class="bg-slider-row">
+                      <span>Colors</span>
+                      <select id="viz-col-source" class="input-select" style="flex:1;font-size:11px;padding:4px 8px;">
+                        <option value="theme">Theme Accent Colors</option>
+                        <option value="album">Match Album / Song Art</option>
+                        <option value="custom">Custom Colors</option>
+                      </select>
+                    </div>
+                    <div id="viz-custom-colors" style="display:none;align-items:center;gap:12px;">
+                      <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);">
+                        <span>Primary</span>
+                        <input id="viz-col1" type="color" value="#ff2a4b" />
+                      </label>
+                      <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary);">
+                        <span>Secondary</span>
+                        <input id="viz-col2" type="color" value="#7c3aed" />
+                      </label>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Hue Shift</span>
+                      <input id="viz-hue-range" type="range" min="0" max="360" step="5" value="0" />
+                      <span id="viz-hue-val" style="font-family:var(--font-mono);width:36px;text-align:right;">0°</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Brightness</span>
+                      <input id="viz-bright-range" type="range" min="0.2" max="1.6" step="0.05" value="1.0" />
+                      <span id="viz-bright-val" style="font-family:var(--font-mono);width:36px;text-align:right;">100%</span>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);cursor:pointer;margin-top:2px;">
+                      <input id="viz-hud-check" type="checkbox" checked /> Show Now-Playing Song Pill
+                    </label>
+                  </div>
+                  <div class="theme-control-card" style="padding:10px 12px;">
+                    <div class="setting-label" style="font-size:12px;margin-bottom:4px;">Visualizer EQ Response</div>
+                    <div class="bg-slider-row">
+                      <span>Bass</span>
+                      <input id="viz-eq-bass" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+                      <span id="viz-eq-bass-val" style="font-family:var(--font-mono);width:36px;text-align:right;">1.0x</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Mid</span>
+                      <input id="viz-eq-mid" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+                      <span id="viz-eq-mid-val" style="font-family:var(--font-mono);width:36px;text-align:right;">1.0x</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Treble</span>
+                      <input id="viz-eq-treble" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+                      <span id="viz-eq-treble-val" style="font-family:var(--font-mono);width:36px;text-align:right;">1.0x</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="visualizer-stage" class="visualizer-stage">
+                <canvas id="visualizer-canvas"></canvas>
+                <canvas id="visualizer-gl-canvas" style="display:none;width:100%;height:100%;"></canvas>
+                <div id="viz-now-pill" class="viz-now-pill">
+                  <div id="viz-pill-art" class="viz-pill-art">🎵</div>
+                  <div style="min-width:0;">
+                    <div id="viz-pill-title" class="viz-pill-title">NOTHING PLAYING</div>
+                    <div id="viz-pill-meta" class="viz-pill-meta">STANDBY</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Center-Stage Lyrics View -->
+            <section id="view-lyrics" class="view">
+              <div id="lyrics-toolbar" class="lyrics-toolbar">
+                <div class="section-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">
+                  <span id="lyrics-source-label">Synced Lyrics</span>
+                  <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+                    <button id="btn-lyrics-autoscroll" class="btn btn-primary" title="Toggle Auto-Scroll">Auto-Scroll: ON</button>
+                    <button id="btn-lyrics-offset-minus" class="btn" title="Sync -0.5s">-0.5s</button>
+                    <button id="btn-lyrics-offset-plus" class="btn" title="Sync +0.5s">+0.5s</button>
+                    <button id="btn-lyrics-refine" class="btn">Refine</button>
+                    <button id="btn-close-lyrics" class="btn">Back</button>
+                  </div>
+                </div>
+                <div id="lyrics-refine-box" class="glass-box" style="display:none;padding:12px;margin-top:10px;margin-bottom:0;">
+                  <div style="display:flex;gap:8px;margin-bottom:8px;">
+                    <input id="lyrics-refine-input" type="text" placeholder="Search artist + song..." style="flex:1;padding:7px 12px;background:#060609;border:1px solid rgba(255,255,255,0.16);font-size:12.5px;outline:none;" />
+                    <button id="btn-lyrics-search-go" class="btn btn-primary">Search</button>
+                  </div>
+                  <div id="lyrics-candidates" style="max-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;"></div>
+                </div>
+              </div>
+              <div id="lyrics-body" class="lyrics-stage-body">
+                <div class="lyric-line">Play a song to view synced or plain lyrics.</div>
+              </div>
+            </section>
+
+            <!-- Stats View -->
+            <section id="view-stats" class="view">
+              <div id="stats-summary-strip" class="stats-kpi-grid"></div>
+
+              <div class="stats-mid-grid">
+                <div class="stats-panel">
+                  <div class="stats-panel-head">
+                    <span class="stats-panel-title">14-Day Listening Trend</span>
+                    <span id="stats-trend-total" class="stats-pill-badge">0 PLAYS</span>
+                  </div>
+                  <div id="stats-weekly-chart" style="height:130px;width:100%;"></div>
+                </div>
+                <div class="stats-panel">
+                  <div class="stats-panel-head">
+                    <span class="stats-panel-title">35-Day Activity Heatmap</span>
+                  </div>
+                  <div id="stats-heatmap" class="stats-heatmap-wrap"></div>
+                </div>
+              </div>
+
+              <div class="stats-two-col">
+                <div class="stats-panel">
+                  <div class="stats-panel-head">
+                    <span class="stats-panel-title">Top Artists</span>
+                  </div>
+                  <div id="stats-top-artists" class="stats-card-list"></div>
+                </div>
+                <div class="stats-panel">
+                  <div class="stats-panel-head">
+                    <span class="stats-panel-title">Top Tracks</span>
+                  </div>
+                  <div id="stats-top-tracks" class="stats-card-list"></div>
+                </div>
+              </div>
+
+              <div class="stats-two-col" style="margin-top:16px;">
+                <div class="stats-panel">
+                  <div class="stats-panel-head">
+                    <span class="stats-panel-title">Genre Distribution</span>
+                    <span class="stats-pill-badge muted">LIBRARY TAGS</span>
+                  </div>
+                  <div id="stats-genres" class="stats-genre-grid"></div>
+                </div>
+                <div class="stats-right-stack">
+                  <div class="stats-panel">
+                    <div class="stats-panel-head">
+                      <span class="stats-panel-title">Format Breakdown</span>
+                      <span id="stats-total-lib" class="stats-pill-badge muted">0 TRACKS</span>
+                    </div>
+                    <div id="stats-formats" class="stats-format-list"></div>
+                  </div>
+                  <div class="stats-panel">
+                    <div class="stats-panel-head">
+                      <span class="stats-panel-title">Listening Habits</span>
+                    </div>
+                    <div id="stats-habits" class="stats-habits-grid"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Settings View (Unified: General, Audio & EQ, Appearance & Skins) -->
+            <section id="view-settings" class="view">
+              <div class="section-title">
+                <span>Settings</span>
+                <div class="skin-tabs" style="margin-bottom:0;">
+                  <button class="skin-tab active" data-settings-tab="audio">Audio & 10-Band EQ</button>
+                  <button class="skin-tab" data-settings-tab="appearance">Appearance & Skins</button>
+                  <button class="skin-tab" data-settings-tab="general">General & Library</button>
+                </div>
+              </div>
+
+              <!-- Tab 1: General & Library -->
+              <div class="settings-pane" id="settings-pane-general">
+                <div class="glass-box">
+                  <div class="section-title" style="font-size:12px;"><span>Music Folders</span></div>
+                  <div class="setting-row" style="padding-top:0;">
+                    <div>
+                      <div class="setting-label">Local Library Paths</div>
+                      <div class="setting-desc">Directories scanned for audio & .lrc lyrics</div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button id="btn-settings-rescan" class="btn">↻ Rescan</button>
+                      <button id="btn-settings-add-folder" class="btn btn-primary">+ Add Folder</button>
+                    </div>
+                  </div>
+                  <div id="folders-list" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
+                  <div class="setting-row" style="margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:12px;">
+                    <div>
+                      <div class="setting-label">Missing Song Artwork (Apple Music)</div>
+                      <div class="setting-desc" id="missing-art-count">Checking library artwork…</div>
+                    </div>
+                    <button id="btn-settings-scan-art" class="btn primary">Scan Missing Artwork</button>
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-label">Auto-Fetch Artwork for New Songs</div>
+                      <div class="setting-desc">Automatically search Apple Music for cover art when scanning new songs</div>
+                    </div>
+                    <input id="auto-fetch-art-check" type="checkbox" checked />
+                  </div>
+                </div>
+
+                <div class="glass-box">
+                  <div class="section-title" style="font-size:12px;"><span>Global Hotkeys</span></div>
+                  <div id="hotkeys-grid" class="hotkeys-list"></div>
+                </div>
+
+                <div class="glass-box">
+                  <div class="section-title" style="font-size:12px;"><span>Startup, Migration & Cache</span></div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-label">Solid Black Settings Background</div>
+                      <div class="setting-desc">Hide background image & transparency while in Settings for maximum readability</div>
+                    </div>
+                    <input id="solid-settings-check" type="checkbox" checked />
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-label">Debug Console on Launch</div>
+                      <div class="setting-desc">Keep the color-coded CMD debug console open when launching via start.bat</div>
+                    </div>
+                    <input id="dev-mode-check" type="checkbox" checked />
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-label">Opening Intro Animation</div>
+                      <div class="setting-desc">Show the 3-phase calibration intro on launch</div>
+                    </div>
+                    <input id="show-intro-check" type="checkbox" checked />
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-label">Import from Previous Gobify</div>
+                      <div id="v1-detect-desc" class="setting-desc">Checking for existing Gobify data.json & Gobify Library...</div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button id="btn-import-v1" class="btn btn-primary">Auto-Import</button>
+                      <button id="btn-pick-v1" class="btn">Pick data.json…</button>
+                    </div>
+                  </div>
+                  <div id="v1-import-result" class="setting-desc" style="margin-top:6px;color:var(--accent);"></div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-label">Rebuild Metadata & Lyrics Cache</div>
+                      <div class="setting-desc">Clear cached library index & lyrics to force a fresh scan</div>
+                    </div>
+                    <button id="btn-clear-cache" class="btn">Clear Cache</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Audio & 10-Band EQ -->
+              <div class="settings-pane active" id="settings-pane-audio">
+                <div class="glass-box">
+                  <div class="setting-row" style="padding-top:0;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                      <div class="setting-label">10-Band Equalizer</div>
+                      <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-secondary);cursor:pointer;">
+                        <input id="eq-enabled-check" type="checkbox" checked /> Enabled
+                      </label>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <select id="eq-preset-select" class="input-select"></select>
+                      <button id="btn-eq-reset" class="btn">Flat</button>
+                    </div>
+                  </div>
+                  <div class="eq-sliders" id="eq-sliders"></div>
+                </div>
+
+                <div class="theme-controls-grid">
+                  <div class="theme-control-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="setting-label">Crossfade & Transitions</div>
+                      <input id="automix-check" type="checkbox" />
+                    </div>
+                    <div class="setting-desc">Smoothly blend between songs at track end or on skip</div>
+                    <div class="bg-slider-row" style="margin-top:6px;">
+                      <span>Auto-Crossfade</span>
+                      <input id="crossfade-range" type="range" min="0" max="15" step="0.5" />
+                      <span id="crossfade-val" style="width:38px;text-align:right;font-family:var(--font-mono);font-size:11px;">4s</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Skip Crossfade</span>
+                      <input id="skip-fade-range" type="range" min="0" max="15" step="0.5" />
+                      <span id="skip-fade-val" style="width:38px;text-align:right;font-family:var(--font-mono);font-size:11px;">1.5s</span>
+                    </div>
+                  </div>
+
+                  <div class="theme-control-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="setting-label">Soft Pause & Resume</div>
+                      <input id="softstart-check" type="checkbox" title="Enable Soft Pause & Resume" />
+                    </div>
+                    <div class="setting-desc">Gentle volume ramp when pausing or resuming playback</div>
+                    <div class="bg-slider-row" style="margin-top:4px;">
+                      <span>Soft Resume</span>
+                      <input id="soft-in-range" type="range" min="0" max="15" step="0.5" />
+                      <span id="soft-in-val" style="width:42px;text-align:right;font-family:var(--font-mono);font-size:11px;">0.5s</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Soft Pause</span>
+                      <input id="soft-out-range" type="range" min="0" max="15" step="0.5" />
+                      <span id="soft-out-val" style="width:42px;text-align:right;font-family:var(--font-mono);font-size:11px;">0.2s</span>
+                    </div>
+                    <label style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-primary);cursor:pointer;margin-top:2px;">
+                      <span>Volume Normalization</span>
+                      <input id="loudness-check" type="checkbox" />
+                    </label>
+                  </div>
+
+                  <div class="theme-control-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="setting-label">Playback & Stereo</div>
+                      <button id="btn-audio-reset-fx" class="btn" style="padding:3px 8px;font-size:10px;">Reset</button>
+                    </div>
+                    <div class="bg-slider-row" style="margin-top:4px;">
+                      <span>Speed</span>
+                      <input id="speed-range" type="range" min="0.75" max="1.5" step="0.05" />
+                      <span id="speed-val" style="width:38px;text-align:right;font-family:var(--font-mono);font-size:11px;">1.00x</span>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span>Balance</span>
+                      <input id="pan-range" type="range" min="-1" max="1" step="0.05" />
+                      <span id="pan-val" style="width:38px;text-align:right;font-family:var(--font-mono);font-size:11px;">C</span>
+                    </div>
+                    <label style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-primary);cursor:pointer;margin-top:2px;">
+                      <span>Mono Audio (Single-Earbud)</span>
+                      <input id="mono-check" type="checkbox" />
+                    </label>
+                  </div>
+
+                  <div class="theme-control-card">
+                    <div class="setting-label">Master Volume Limiter</div>
+                    <div class="setting-desc">Cap max output ceiling for fine-grained slider control</div>
+                    <div class="bg-slider-row" style="margin-top:8px;">
+                      <span>Ceiling</span>
+                      <input id="vol-limit-range" type="range" min="0.1" max="1" step="0.05" />
+                      <span id="vol-limit-val" style="width:38px;font-family:var(--font-mono);font-size:11.5px;">100%</span>
+                    </div>
+                  </div>
+
+                  <div class="theme-control-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="setting-label">Autoplay on Launch</div>
+                      <input id="autoplay-check" type="checkbox" />
+                    </div>
+                    <div class="setting-desc">Automatically start playing Favorites, a Playlist, or Shuffle All on open</div>
+                    <select id="autoplay-source-select" class="input-select" style="width:100%;margin-top:4px;"></select>
+                  </div>
+
+                  <div class="theme-control-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="setting-label">Hardware Output Device</div>
+                      <button id="btn-swap-device-now" class="btn" style="padding:4px 10px;">Swap A ⇄ B</button>
+                    </div>
+                    <div class="setting-desc">Set two audio outputs and swap between them</div>
+                    <div class="bg-slider-row" style="margin-top:4px;">
+                      <span id="output-a-badge" style="min-width:62px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--accent);">OUT A ●</span>
+                      <select id="output-device-a" class="input-select" style="flex:1;min-width:0;"></select>
+                    </div>
+                    <div class="bg-slider-row">
+                      <span id="output-b-badge" style="min-width:62px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--text-muted);">OUT B</span>
+                      <select id="output-device-b" class="input-select" style="flex:1;min-width:0;"></select>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-size:11px;color:var(--text-secondary);">
+                      <span>Swap Hotkey: <b id="audio-swap-hk-label" style="font-family:var(--font-mono);color:var(--accent);">Ctrl+Shift+D</b></span>
+                      <button id="btn-audio-bind-swap" class="btn" style="padding:3px 8px;font-size:10px;">Bind</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Appearance & Skins -->
+              <div class="settings-pane" id="settings-pane-appearance">
+                <div class="glass-box">
+                  <div class="section-title" style="font-size:12px;">
+                    <span>UI Skins</span>
+                    <div style="display:flex;gap:8px;">
+                      <button id="btn-reset-theme-overrides" class="btn">Reset Overrides</button>
+                      <button id="btn-save-custom-skin" class="btn btn-primary">Save as Skin…</button>
+                    </div>
+                  </div>
+                  <div id="skin-category-tabs" class="skin-tabs"></div>
+                  <div id="skin-gallery" class="skin-gallery"></div>
+                </div>
+
+                <div class="glass-box">
+                  <div class="section-title" style="font-size:12px;"><span>Colors, Borders & Layout</span></div>
+                  <div class="theme-controls-grid">
+                    <div class="theme-control-card">
+                      <div class="setting-label">Accent Palette & Custom Colors</div>
+                      <div class="setting-desc">Preset or custom primary & secondary colors</div>
+                      <div class="theme-control-row">
+                        <select id="theme-preset-select" class="input-select" style="flex:1;">
+                          <option value="oled-crimson">OLED Crimson</option>
+                          <option value="cyber-violet">Cyber Violet</option>
+                          <option value="emerald-matrix">Emerald Matrix</option>
+                          <option value="arctic-cyan">Arctic Cyan</option>
+                        </select>
+                        <input id="color-accent-input" type="color" title="Primary Accent" style="width:34px;height:30px;border:none;background:none;cursor:pointer;" />
+                        <input id="color-secondary-input" type="color" title="Secondary Accent" style="width:34px;height:30px;border:none;background:none;cursor:pointer;" />
+                      </div>
+                    </div>
+
+                    <div class="theme-control-card">
+                      <div class="setting-label">Border Animation & Speed</div>
+                      <div class="setting-desc">Disable border, static edge, flowing laser, or beat-reactive</div>
+                      <div class="theme-control-row">
+                        <select id="border-mode-select" class="input-select" style="flex:1;">
+                          <option value="none">None (No Border)</option>
+                          <option value="static">Static Edge</option>
+                          <option value="animated">Animated Flow</option>
+                          <option value="beat">Beat-Reactive Glow</option>
+                        </select>
+                        <input id="border-speed-range" type="range" min="2" max="14" step="1" style="width:90px;accent-color:var(--accent);" />
+                        <span id="border-speed-val" style="font-family:var(--font-mono);font-size:11px;width:28px;">6s</span>
+                      </div>
+                    </div>
+
+                    <div class="theme-control-card">
+                      <div class="setting-label">Panel Gap & Corner Edge</div>
+                      <div class="setting-desc">Override skin spacing and corner rounding</div>
+                      <div class="bg-slider-row" style="margin-top:4px;">
+                        <span>Gap</span>
+                        <input id="panel-gap-range" type="range" min="0" max="16" step="1" />
+                        <span id="panel-gap-val" style="font-family:var(--font-mono);font-size:11px;width:36px;text-align:right;">Auto</span>
+                      </div>
+                      <div class="bg-slider-row">
+                        <span>Edge</span>
+                        <input id="panel-radius-range" type="range" min="0" max="24" step="2" />
+                        <span id="panel-radius-val" style="font-family:var(--font-mono);font-size:11px;width:36px;text-align:right;">Auto</span>
+                      </div>
+                    </div>
+
+                    <div class="theme-control-card">
+                      <div class="setting-label">Typography</div>
+                      <div class="setting-desc">Override font family across the UI</div>
+                      <div class="theme-control-row">
+                        <select id="font-override-select" class="input-select" style="width:100%;">
+                          <option value="">Skin Default</option>
+                          <option value="sans">Modern Sans</option>
+                          <option value="mono">Tech Monospace</option>
+                          <option value="serif">Classic Serif</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass-box">
+                  <div class="section-title" style="font-size:12px;"><span>Global & Per-Panel Backgrounds</span></div>
+                  <div id="panel-bg-controls" class="bg-controls-grid"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Player Bar -->
+    <footer class="panel player-bar" data-panel="player">
+      <div class="panel-bg-clip">
+        <div class="panel-bg" id="bg-player"></div>
+        <div class="panel-scrim"></div>
+      </div>
+      <div class="panel-content">
+        <div class="player-now">
+          <div id="player-art" class="player-art">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="vinyl-spindle" aria-hidden="true"></div>
+          <div style="min-width:0;">
+            <div id="player-title" class="song-title">NOTHING PLAYING</div>
+            <div id="player-artist" class="song-meta clickable-artist">ADD A MUSIC FOLDER IN SETTINGS</div>
+          </div>
+          <div id="player-meta-tooltip" class="player-meta-tooltip"></div>
+        </div>
+
+        <div class="player-controls-center">
+          <div class="transport-btns">
+            <button id="btn-shuffle" class="icon-btn" title="Shuffle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button id="btn-prev" class="icon-btn" title="Previous">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2" height="16"/></svg>
+            </button>
+            <button id="btn-play" class="play-btn" title="Play/Pause">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <button id="btn-next" class="icon-btn" title="Next">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2" height="16"/></svg>
+            </button>
+            <button id="btn-repeat" class="icon-btn" title="Repeat">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+          <div class="seek-row">
+            <span id="time-current">0:00</span>
+            <input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" />
+            <span id="time-total">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-right">
+          <span id="stream-loading-spinner" class="stream-loading-spinner hidden" title="Loading stream…"></span>
+          <button id="btn-open-queue" class="icon-btn" title="Open Queue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h14M3 18h10M18 14l4 3-4 3v-6z"/></svg>
+          </button>
+          <button id="btn-toggle-lyrics" class="icon-btn" title="Toggle Lyrics (L)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="14" r="2"/></svg>
+          </button>
+          <button id="btn-mute" class="icon-btn" title="Mute / Unmute">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+          <input id="volume-bar" type="range" min="0" max="1" step="0.01" value="0.85" />
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="context-menu" class="context-menu hidden"></div>
+
+  <div id="gobify-modal-overlay" class="gobify-modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="gobify-modal-box" class="gobify-modal-box"></div>
+  </div>
+
+  <div id="easter-egg-overlay" class="easter-egg-overlay" aria-hidden="true">
+    <canvas id="easter-egg-canvas" style="width:100%;height:100%;display:block;"></canvas>
+    <div id="easter-egg-blackout" class="easter-egg-blackout"></div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
