@@ -1,6 +1,6 @@
 {
   "name": "gobify-v2-desktop",
-  "version": "2.57.9",
+  "version": "2.57.10",
   "name_pretty": "Gobify V2",
   "description": "Modular OLED-first local music player with dynamic themes, 10-band EQ, and WebGL2 visuals.",
   "main": "src/main/main.js",

@@ -6,7 +6,17 @@ const path = require('path');
  */
 class UnlockLoader {
   constructor(appRoot) {
-    this.unlockDir = path.join(appRoot, 'LOCK', 'KEY');
+    const candidates = [
+      process.env.PORTABLE_EXECUTABLE_DIR,
+      path.dirname(process.execPath),
+      process.cwd(),
+      appRoot
+    ].filter(Boolean);
+
+    const resolvedRoot =
+      candidates.find((dir) => fs.existsSync(path.join(dir, 'LOCK', 'KEY', 'manifest.json'))) || appRoot;
+
+    this.unlockDir = path.join(resolvedRoot, 'LOCK', 'KEY');
     this.manifestPath = path.join(this.unlockDir, 'manifest.json');
     this.loaded = false;
     this.manifest = null;
