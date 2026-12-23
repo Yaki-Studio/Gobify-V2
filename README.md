@@ -79,9 +79,9 @@ npm start
 - **Strict GPU & RAM Release**: WebGL2 programs, buffers, and canvas backing stores are freed immediately when switching away from Now Playing or Visualizer.
 
 ### Library, Playlists, Lyrics & Stats
-- **Incremental Library Scanner & Artwork Enrichment**: Caches metadata/art locally, strips `- Topic` and `Unknown Album` clutter, and includes **Missing Song Artwork (Apple Music)** scanning + auto-fetch for new tracks.
+- **Native Apple Music Artist & Artwork Lookup**: Automatically fetches artist profiles, full discographies, album tracklists, genres, and missing album/song artwork directly from Apple Music/iTunes — no API key or account sign-in required. Search any artist in **Songs**, open their profile, browse albums oldest-to-newest, and see which tracks you already own locally.
+- **Incremental Library Scanner**: Caches metadata and artwork locally, strips `- Topic` and `Unknown Album` clutter, and includes a one-click **Missing Song Artwork** scan in Settings.
 - **Drag-and-Drop Playlists, GIF Covers & Folders**: Reorder playlists from either the Sidebar or Home grid, hold to create auto-dissolving folders, set animated **GIF** covers, see your **Top 3 Most Played Playlists** in the Home hero deck, and **Multi-Select** (`Shift+Click`, `Ctrl+Click`, `Ctrl+A`) with batch right-click actions.
-- **Artist Profiles & Full Discography**: Browse artist discographies oldest-to-newest in a horizontally scrollable strip and click any album to view its full tracklist.
 - **Custom OLED Pop-Out Modals**: Built-in **Edit Song Info** modal (live cover preview, Change/Reset Cover, Title, Artist, Album, Genre) and themed prompts/confirmations.
 - **Synced Lyrics & Stats**: Reads `.lrc` / embedded lyrics + **LRCLIB** refinement with word-by-word highlight, plus **Listening Journey Stats** (14-day trend, 35-day heatmap, Top Artists, Top Tracks, Genre & Format breakdowns).
 - **Skins & Border Modes**: Multiple skins, per-panel background images (**Opacity**, **Blur**, **X/Y**, **Scale**), full **Custom Skin Snapshots** (with right-click delete), and **None / Static / Animated / Beat-Reactive** border modes.
