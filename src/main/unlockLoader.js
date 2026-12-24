@@ -1,15 +1,22 @@
 const fs = require('fs');
 const path = require('path');
+const { app } = require('electron');
 
 /**
  * Detects and loads an optional local extension module when present.
  */
 class UnlockLoader {
   constructor(appRoot) {
+    let userDataDir = null;
+    try {
+      userDataDir = app?.getPath('userData') || null;
+    } catch {}
+
     const candidates = [
       process.env.PORTABLE_EXECUTABLE_DIR,
       path.dirname(process.execPath),
       process.cwd(),
+      userDataDir,
       appRoot
     ].filter(Boolean);
 

@@ -165,7 +165,8 @@ function serveFileWithRanges(filePath, request) {
           'Content-Type': contentType,
           'Content-Range': `bytes ${start}-${end}/${total}`,
           'Accept-Ranges': 'bytes',
-          'Content-Length': String(chunkSize)
+          'Content-Length': String(chunkSize),
+          'Access-Control-Allow-Origin': '*'
         }
       });
     }
@@ -177,7 +178,8 @@ function serveFileWithRanges(filePath, request) {
     headers: {
       'Content-Type': contentType,
       'Accept-Ranges': 'bytes',
-      'Content-Length': String(total)
+      'Content-Length': String(total),
+      'Access-Control-Allow-Origin': '*'
     }
   });
 }

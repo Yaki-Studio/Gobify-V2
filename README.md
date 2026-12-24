@@ -44,13 +44,16 @@
 2. Double-click **`Gobify V2.exe`** at the project root — no Node.js installation required.
 3. Open **Settings → General & Library** and add your local music folder(s).
 
-### Option 2: Run from Source (`start.bat` / CLI)
-- **Prerequisite**: **[Node.js (LTS)](https://nodejs.org/)** — Download from **https://nodejs.org/** before launching from source.
-1. Launch **`start.bat`** (automatically installs dependencies on first launch and opens the live debug console):
+### Option 2: Run from Source (`install.bat` / `start.bat`)
+1. Run **`install.bat`** to automatically install the latest **Node.js (LTS)** and all npm dependencies:
+   ```bat
+   install.bat
+   ```
+2. Launch **`start.bat`** (opens the app alongside its live debug console):
    ```bat
    start.bat
    ```
-2. Or run manually via CLI:
+3. Or run manually via CLI (requires **[Node.js (LTS)](https://nodejs.org/)**):
    ```bash
    npm install
    npm start
