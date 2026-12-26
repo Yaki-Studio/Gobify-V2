@@ -150,7 +150,11 @@ async function parseTrackMetadata(filePath, stat, artCacheDir) {
     trackNo = common.track?.no || null;
 
     if (Array.isArray(common.lyrics) && common.lyrics.length > 0) {
-      embeddedLyrics = common.lyrics.join('\n');
+      // music-metadata returns lyrics tags as objects ({ text, syncText }), not strings
+      embeddedLyrics = common.lyrics
+        .map((l) => (typeof l === 'string' ? l : l?.text || (l?.syncText || []).map((s) => s.text).join('\n')))
+        .filter(Boolean)
+        .join('\n') || null;
     }
 
     if (Array.isArray(common.picture) && common.picture.length > 0 && artCacheDir) {
