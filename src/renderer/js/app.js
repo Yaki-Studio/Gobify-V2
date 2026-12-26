@@ -5192,7 +5192,7 @@ function showPlaylistContextMenu(x, y, playlistId) {
   menu.querySelector('#ctx-pl-play').onclick = () => {
     close();
     if (tracks.length > 0) {
-      setPlayingPlaylist(plId);
+      setPlayingPlaylist(playlistId);
       queue.setQueue(tracks, 0);
     }
   };
@@ -5203,7 +5203,7 @@ function showPlaylistContextMenu(x, y, playlistId) {
       queue.toggleShuffle();
       document.getElementById('btn-shuffle').classList.add('active');
     }
-    setPlayingPlaylist(plId);
+    setPlayingPlaylist(playlistId);
     queue.setQueue(tracks, Math.floor(Math.random() * tracks.length));
   };
   menu.querySelector('#ctx-pl-queue').onclick = () => {
