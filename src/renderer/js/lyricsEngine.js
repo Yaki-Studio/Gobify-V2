@@ -41,9 +41,9 @@ export class LyricsEngine {
       if (t?.coverUrl) {
         this.container.innerHTML = `
           <div class="lyrics-empty-art-wrap">
-            <img class="lyrics-empty-art" src="${t.coverUrl}" />
-            <div class="lyrics-empty-title">${t.title || ''}</div>
-            <div class="lyrics-empty-sub">${t.artist || ''}</div>
+            <img class="lyrics-empty-art" src="${this.escapeHtml(t.coverUrl)}" />
+            <div class="lyrics-empty-title">${this.escapeHtml(t.title)}</div>
+            <div class="lyrics-empty-sub">${this.escapeHtml(t.artist)}</div>
             <div class="lyrics-empty-note">No lyrics found</div>
           </div>`;
       } else {
@@ -178,7 +178,7 @@ export class LyricsEngine {
   }
 
   escapeHtml(str) {
-    return str.replace(/[&<>"']/g, (c) => ({
+    return String(str ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
   }

@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { SettingsStore } = require('./settingsStore');
-const { scanFolders, getCachedTracks, findSidecarLrc } = require('./libraryScanner');
+const { scanFolders, getCachedTracks, findSidecarLrc, AUDIO_EXTENSIONS } = require('./libraryScanner');
 const { UnlockLoader } = require('./unlockLoader');
 const { detectV1Paths, importFromV1 } = require('./v1Importer');
 const { lookupVerifiedTrack, lookupArtistCatalog, lookupAlbumTracks } = require('./itunesLookup');
@@ -51,6 +51,10 @@ function createWindow() {
       sandbox: false
     }
   });
+
+  // The UI is a single local page: never navigate away from it or open new windows
+  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  mainWindow.webContents.on('will-navigate', (event) => event.preventDefault());
 
   mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
   mainWindow.once('ready-to-show', () => updateThumbar(false));
@@ -139,6 +143,24 @@ const MIME_TYPES = {
   '.mjs': 'application/javascript'
 };
 
+const SCRIPT_EXTENSIONS = new Set(['.js', '.mjs']);
+
+/**
+ * gobify-media://file may only serve audio and image files. Scripts are served
+ * solely from the folder of an extension that has actually been loaded.
+ */
+function isServableFile(filePath) {
+  const ext = path.extname(filePath).toLowerCase();
+  if (!SCRIPT_EXTENSIONS.has(ext)) return Object.hasOwn(MIME_TYPES, ext);
+  if (!unlockLoader?.loaded) return false;
+  try {
+    const rel = path.relative(fs.realpathSync(unlockLoader.unlockDir), fs.realpathSync(filePath));
+    return Boolean(rel) && rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
+  } catch {
+    return false;
+  }
+}
+
 function serveFileWithRanges(filePath, request) {
   const stat = fs.statSync(filePath);
   const total = stat.size;
@@ -198,7 +220,7 @@ function registerMediaProtocol() {
 
     if (url.hostname === 'file') {
       const filePath = url.searchParams.get('path');
-      if (!filePath || !fs.existsSync(filePath)) {
+      if (!filePath || !isServableFile(filePath) || !fs.existsSync(filePath)) {
         return new Response('Not found', { status: 404 });
       }
       return serveFileWithRanges(filePath, request);
@@ -358,7 +380,8 @@ function registerIpc() {
   });
 
   ipcMain.handle('file:trash', async (_event, filePath) => {
-    if (filePath && fs.existsSync(filePath)) {
+    const isAudio = typeof filePath === 'string' && AUDIO_EXTENSIONS.has(path.extname(filePath).toLowerCase());
+    if (isAudio && fs.existsSync(filePath)) {
       await shell.trashItem(filePath);
       return true;
     }

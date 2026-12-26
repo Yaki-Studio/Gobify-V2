@@ -390,7 +390,7 @@ function switchView(target) {
     fractalBg = new FractalBgRenderer(npBgCanvas);
   }
   if (npShaderSel && fractalBg) {
-    npShaderSel.innerHTML = NP_FRACTAL_SHADERS.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+    npShaderSel.innerHTML = NP_FRACTAL_SHADERS.map((s) => `<option value="${escapeHtmlAttr(s.id)}">${escapeHtmlAttr(s.name)}</option>`).join('');
     npShaderSel.value = fractalBg.config.mode;
     npShaderSel.onchange = () => {
       fractalBg.updateConfig({ mode: npShaderSel.value });
@@ -963,7 +963,7 @@ function bindNavigation() {
     fractalBg = new FractalBgRenderer(npBgCanvas);
   }
   if (npShaderSel && fractalBg) {
-    npShaderSel.innerHTML = NP_FRACTAL_SHADERS.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+    npShaderSel.innerHTML = NP_FRACTAL_SHADERS.map((s) => `<option value="${escapeHtmlAttr(s.id)}">${escapeHtmlAttr(s.name)}</option>`).join('');
     npShaderSel.value = fractalBg.config.mode;
     npShaderSel.onchange = () => {
       fractalBg.updateConfig({ mode: npShaderSel.value });
@@ -1101,7 +1101,7 @@ function bindNavigation() {
       .map(
         (item, idx) => `
       <button class="sidebar-pl-item" data-cand-idx="${idx}" style="justify-content:space-between;padding:5px 8px;">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.artist} - ${item.title}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtmlAttr(item.artist)} - ${escapeHtmlAttr(item.title)}</span>
         <span style="font-family:var(--font-mono);font-size:9px;color:var(--accent);">${item.syncedLyrics ? 'SYNCED' : 'PLAIN'}</span>
       </button>`
       )
@@ -1318,7 +1318,7 @@ function bindPlayerControls() {
       if (dur > 25 && remaining > 0.5 && remaining <= 20 && nextTrack && nextTrack.id !== queue.currentTrack?.id) {
         document.getElementById('np-next-title').textContent = nextTrack.title;
         document.getElementById('np-next-artist').textContent = nextTrack.artist;
-        document.getElementById('np-next-art').innerHTML = nextTrack.coverUrl ? `<img src="${nextTrack.coverUrl}" />` : ICON_NOTE;
+        document.getElementById('np-next-art').innerHTML = nextTrack.coverUrl ? `<img src="${escapeHtmlAttr(nextTrack.coverUrl)}" />` : ICON_NOTE;
         nextPill.classList.add('visible');
       } else {
         nextPill.classList.remove('visible');
@@ -1424,14 +1424,14 @@ async function updateNowPlayingUI(track) {
   document.getElementById('player-artist').textContent = track.album ? `${track.artist} • ${track.album}` : track.artist;
 
   const artEl = document.getElementById('player-art');
-  artEl.innerHTML = track.coverUrl ? `<img src="${track.coverUrl}" />` : ICON_NOTE;
+  artEl.innerHTML = track.coverUrl ? `<img src="${escapeHtmlAttr(track.coverUrl)}" />` : ICON_NOTE;
 
   const npVinyl = document.getElementById('np-vinyl');
   const npTitle = document.getElementById('np-title');
   const npSub = document.getElementById('np-sub');
   const npLyric = document.getElementById('np-lyric-preview');
   const nextPill = document.getElementById('np-next-pill');
-  if (npVinyl) npVinyl.innerHTML = track.coverUrl ? `<img src="${track.coverUrl}" />` : ICON_NOTE;
+  if (npVinyl) npVinyl.innerHTML = track.coverUrl ? `<img src="${escapeHtmlAttr(track.coverUrl)}" />` : ICON_NOTE;
   if (npTitle) npTitle.textContent = track.title;
   if (npSub) npSub.textContent = track.album ? `${track.artist} • ${track.album}` : track.artist;
   if (npLyric) npLyric.textContent = '';
@@ -1441,7 +1441,7 @@ async function updateNowPlayingUI(track) {
   const heroTitle = document.getElementById('hero-title');
   const heroSub = document.getElementById('hero-sub');
   const heroKicker = document.querySelector('.hero-kicker');
-  if (heroArt) heroArt.innerHTML = track.coverUrl ? `<img src="${track.coverUrl}" />` : ICON_NOTE;
+  if (heroArt) heroArt.innerHTML = track.coverUrl ? `<img src="${escapeHtmlAttr(track.coverUrl)}" />` : ICON_NOTE;
   if (heroTitle) heroTitle.textContent = track.title;
   if (heroSub) heroSub.textContent = track.album ? `${track.artist} // ${track.album}` : track.artist;
   if (heroKicker) heroKicker.textContent = 'DECK // ACTIVE';
@@ -1449,7 +1449,7 @@ async function updateNowPlayingUI(track) {
   const vizArt = document.getElementById('viz-pill-art');
   const vizTitle = document.getElementById('viz-pill-title');
   const vizMeta = document.getElementById('viz-pill-meta');
-  if (vizArt) vizArt.innerHTML = track.coverUrl ? `<img src="${track.coverUrl}" />` : ICON_NOTE;
+  if (vizArt) vizArt.innerHTML = track.coverUrl ? `<img src="${escapeHtmlAttr(track.coverUrl)}" />` : ICON_NOTE;
   if (vizTitle) vizTitle.textContent = track.title;
   if (vizMeta) vizMeta.textContent = `${track.artist} · ${state.settings.audio.eqPreset || 'Flat'} EQ`;
 
@@ -1459,11 +1459,11 @@ async function updateNowPlayingUI(track) {
       ? track.filePath.split('.').pop().toUpperCase()
       : (isOnlineTrack(track) ? 'ONLINE STREAM' : 'LOCAL');
     tipEl.innerHTML = `
-      <div><b>${track.title}</b></div>
-      <div>Artist: <b>${track.artist}</b></div>
-      ${track.album ? `<div>Album: ${track.album}${track.year ? ` (${track.year})` : ''}</div>` : ''}
-      ${track.genre ? `<div>Genre: ${track.genre}</div>` : ''}
-      <div>Format: ${ext} · ${formatTime(track.duration)}</div>
+      <div><b>${escapeHtmlAttr(track.title)}</b></div>
+      <div>Artist: <b>${escapeHtmlAttr(track.artist)}</b></div>
+      ${track.album ? `<div>Album: ${escapeHtmlAttr(track.album)}${track.year ? ` (${escapeHtmlAttr(track.year)})` : ''}</div>` : ''}
+      ${track.genre ? `<div>Genre: ${escapeHtmlAttr(track.genre)}</div>` : ''}
+      <div>Format: ${escapeHtmlAttr(ext)} · ${formatTime(track.duration)}</div>
     `;
   }
 
@@ -1690,12 +1690,12 @@ function bindLibraryControls() {
         <div class="theme-control-card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-left:3px solid var(--accent);padding:12px 16px;">
           <div style="display:flex;align-items:center;gap:14px;min-width:0;cursor:pointer;" id="songs-spot-link">
             <div style="width:76px;height:76px;flex-shrink:0;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#0d0d12;display:grid;place-items:center;">
-              ${cat.artworkUrl ? `<img src="${cat.artworkUrl}" style="width:100%;height:100%;object-fit:cover;" />` : '🎤'}
+              ${cat.artworkUrl ? `<img src="${escapeHtmlAttr(cat.artworkUrl)}" style="width:100%;height:100%;object-fit:cover;" />` : '🎤'}
             </div>
             <div style="min-width:0;">
               <div style="font-size:10px;font-family:var(--font-mono);letter-spacing:0.1em;color:var(--accent);">APPLE MUSIC ARTIST</div>
-              <div style="font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${cat.artist}</div>
-              <div class="setting-desc" style="font-size:11.5px;">${cat.genre || 'Artist'} · ${localCount} local · ${cat.totalDiscographySongs || cat.tracks.length} discography songs · ${cat.totalAlbums || cat.albums.length} albums</div>
+              <div style="font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtmlAttr(cat.artist)}</div>
+              <div class="setting-desc" style="font-size:11.5px;">${escapeHtmlAttr(cat.genre || 'Artist')} · ${localCount} local · ${cat.totalDiscographySongs || cat.tracks.length} discography songs · ${cat.totalAlbums || cat.albums.length} albums</div>
             </div>
           </div>
           <button id="songs-spot-open-btn" class="btn primary">Open Artist Profile</button>
@@ -1940,7 +1940,7 @@ function renderFolders() {
     .map(
       (f, idx) => `
       <div class="setting-row">
-        <span style="font-size:12.5px;color:var(--text-secondary);">${f}</span>
+        <span style="font-size:12.5px;color:var(--text-secondary);">${escapeHtmlAttr(f)}</span>
         <button class="btn" data-remove-folder="${idx}">Remove</button>
       </div>`
     )
@@ -2172,9 +2172,9 @@ function renderSidebarPlaylists() {
     const isActive = state.activeView === 'playlists' && state.activePlaylistId === pl.id;
     const isPlaying = state.playingPlaylistId === pl.id;
     return `
-      <button class="sidebar-pl-item ${isActive ? 'active' : ''} ${isPlaying ? 'playing' : ''}" data-side-pl="${pl.id}" draggable="true">
-        <div class="sidebar-pl-thumb">${cover ? `<img src="${cover}" />` : '💿'}</div>
-        <span class="sidebar-pl-name">${pl.name}</span>
+      <button class="sidebar-pl-item ${isActive ? 'active' : ''} ${isPlaying ? 'playing' : ''}" data-side-pl="${escapeHtmlAttr(pl.id)}" draggable="true">
+        <div class="sidebar-pl-thumb">${cover ? `<img src="${escapeHtmlAttr(cover)}" />` : '💿'}</div>
+        <span class="sidebar-pl-name">${escapeHtmlAttr(pl.name)}</span>
         ${isPlaying ? '<span class="sidebar-pl-playing-dot" title="Currently playing">▶</span>' : ''}
       </button>`;
   };
@@ -2184,8 +2184,8 @@ function renderSidebarPlaylists() {
       const children = playlists.filter((p) => p.folderId === fld.id);
       return `
       <div class="sidebar-folder-group">
-        <button class="sidebar-folder-header" data-folder-id="${fld.id}">
-          <span>${fld.collapsed ? '▸' : '▾'} ${fld.name}</span>
+        <button class="sidebar-folder-header" data-folder-id="${escapeHtmlAttr(fld.id)}">
+          <span>${fld.collapsed ? '▸' : '▾'} ${escapeHtmlAttr(fld.name)}</span>
           <small style="opacity:0.6;">${children.length}</small>
         </button>
         ${fld.collapsed ? '' : `<div class="sidebar-folder-children">${children.map(renderPlBtn).join('')}</div>`}
@@ -2197,7 +2197,7 @@ function renderSidebarPlaylists() {
 
   const itemsHtml = [
     `<button class="sidebar-pl-item ${favActive ? 'active' : ''} ${favPlaying ? 'playing' : ''}" data-side-pl="favorites">
-      <div class="sidebar-pl-thumb">${favCover ? `<img src="${favCover}" />` : '♥'}</div>
+      <div class="sidebar-pl-thumb">${favCover ? `<img src="${escapeHtmlAttr(favCover)}" />` : '♥'}</div>
       <span class="sidebar-pl-name">Favorites</span>
       ${favPlaying ? '<span class="sidebar-pl-playing-dot" title="Currently playing">▶</span>' : ''}
     </button>`,
@@ -2280,7 +2280,7 @@ function renderHome() {
   // If nothing is actively playing yet, preview the most recent track in the Hero Deck
   if (!queue.currentTrack && recentTracks[0]) {
     const t = recentTracks[0];
-    document.getElementById('hero-art').innerHTML = t.coverUrl ? `<img src="${t.coverUrl}" />` : ICON_NOTE;
+    document.getElementById('hero-art').innerHTML = t.coverUrl ? `<img src="${escapeHtmlAttr(t.coverUrl)}" />` : ICON_NOTE;
     document.getElementById('hero-title').textContent = t.title;
     document.getElementById('hero-sub').textContent = t.album ? `${t.artist} // ${t.album}` : t.artist;
     document.querySelector('.hero-kicker').textContent = 'JUMP BACK IN';
@@ -2294,10 +2294,10 @@ function renderHome() {
     recentEl.innerHTML = recentTracks
       .map(
         (t) => `
-      <div class="track-card" data-track-id="${t.id}">
-        <div class="track-card-art">${t.coverUrl ? `<img src="${t.coverUrl}" loading="lazy" decoding="async" />` : ICON_NOTE}</div>
-        <div class="track-card-title">${t.title}</div>
-        <div class="track-card-sub clickable-artist" data-open-artist="${t.artist}">${t.artist}</div>
+      <div class="track-card" data-track-id="${escapeHtmlAttr(t.id)}">
+        <div class="track-card-art">${t.coverUrl ? `<img src="${escapeHtmlAttr(t.coverUrl)}" loading="lazy" decoding="async" />` : ICON_NOTE}</div>
+        <div class="track-card-title">${escapeHtmlAttr(t.title)}</div>
+        <div class="track-card-sub clickable-artist" data-open-artist="${escapeHtmlAttr(t.artist)}">${escapeHtmlAttr(t.artist)}</div>
       </div>`
       )
       .join('');
@@ -2346,10 +2346,10 @@ function renderHome() {
     heroTopEl.innerHTML = topPlaylists
       .map(
         ({ pl, plTracks, cover }, idx) => `
-      <button class="hero-top-pl-card" data-hero-top-pl="${idx}" title="Shuffle & Play ${pl.name}">
-        <span class="hero-top-pl-thumb">${cover ? `<img src="${cover}" />` : '💿'}</span>
+      <button class="hero-top-pl-card" data-hero-top-pl="${idx}" title="Shuffle & Play ${escapeHtmlAttr(pl.name)}">
+        <span class="hero-top-pl-thumb">${cover ? `<img src="${escapeHtmlAttr(cover)}" />` : '💿'}</span>
         <span class="hero-top-pl-info">
-          <span class="hero-top-pl-name">${pl.name}</span>
+          <span class="hero-top-pl-name">${escapeHtmlAttr(pl.name)}</span>
           <span class="hero-top-pl-sub">${plTracks.length} TRACKS</span>
         </span>
       </button>`
@@ -2371,7 +2371,7 @@ function renderHome() {
   }
   plEl.innerHTML = [
     `<div class="track-card ${favPlaying ? 'playing' : ''}" data-home-pl="favorites">
-      <div class="track-card-art">${favCover ? `<img src="${favCover}" loading="lazy" decoding="async" />` : '♥'}</div>
+      <div class="track-card-art">${favCover ? `<img src="${escapeHtmlAttr(favCover)}" loading="lazy" decoding="async" />` : '♥'}</div>
       <div class="track-card-title">Favorites</div>
       <div class="track-card-sub">${favPlaying ? '▶ Playing · ' : ''}${favIds.length} tracks</div>
     </div>`,
@@ -2380,9 +2380,9 @@ function renderHome() {
       const cover = pl.coverUrl || firstTrackCover;
       const isPlaying = state.playingPlaylistId === pl.id;
       return `
-      <div class="track-card ${isPlaying ? 'playing' : ''}" data-home-pl="${pl.id}">
-        <div class="track-card-art">${cover ? `<img src="${cover}" loading="lazy" decoding="async" />` : '💿'}</div>
-        <div class="track-card-title">${pl.name}</div>
+      <div class="track-card ${isPlaying ? 'playing' : ''}" data-home-pl="${escapeHtmlAttr(pl.id)}">
+        <div class="track-card-art">${cover ? `<img src="${escapeHtmlAttr(cover)}" loading="lazy" decoding="async" />` : '💿'}</div>
+        <div class="track-card-title">${escapeHtmlAttr(pl.name)}</div>
         <div class="track-card-sub">${isPlaying ? '▶ Playing · ' : ''}${pl.trackIds.length} tracks</div>
       </div>`;
     })
@@ -2417,24 +2417,24 @@ function renderTrackRows(container, tracks, { showRemove = false, onRemove = nul
   const rowHtmls = tracks
     .map(
       (t, i) => `
-    <div class="song-row ${t.id === currentId ? 'playing' : ''} ${state.selectedTrackIds.has(t.id) ? 'selected' : ''}" data-row-idx="${i}" data-track-id="${t.id}" draggable="true">
+    <div class="song-row ${t.id === currentId ? 'playing' : ''} ${state.selectedTrackIds.has(t.id) ? 'selected' : ''}" data-row-idx="${i}" data-track-id="${escapeHtmlAttr(t.id)}" draggable="true">
       <span style="font-size:12px;color:var(--text-muted);text-align:center;">${i + 1}</span>
-      <div class="song-thumb">${t.coverUrl ? `<img src="${t.coverUrl}" loading="lazy" />` : ICON_NOTE}</div>
+      <div class="song-thumb">${t.coverUrl ? `<img src="${escapeHtmlAttr(t.coverUrl)}" loading="lazy" />` : ICON_NOTE}</div>
       <div style="min-width:0;">
-        <div class="song-title">${t.title}${onlineBadgeHtml(t)}</div>
+        <div class="song-title">${escapeHtmlAttr(t.title)}${onlineBadgeHtml(t)}</div>
         <div class="song-meta">
-          <span class="clickable-artist" data-open-artist="${t.artist}">${t.artist}</span>
-          ${t.genre ? `<span class="genre-badge">${t.genre}</span>` : ''}
+          <span class="clickable-artist" data-open-artist="${escapeHtmlAttr(t.artist)}">${escapeHtmlAttr(t.artist)}</span>
+          ${t.genre ? `<span class="genre-badge">${escapeHtmlAttr(t.genre)}</span>` : ''}
         </div>
       </div>
-      <div class="song-album">${t.album ? `<span class="song-album-pill">${t.album}</span>` : ''}</div>
+      <div class="song-album">${t.album ? `<span class="song-album-pill">${escapeHtmlAttr(t.album)}</span>` : ''}</div>
       <div class="song-meta" style="text-align:right;">${formatTime(t.duration)}</div>
       <div class="song-actions">
-        <button class="icon-btn ${favSet.has(t.id) ? 'active' : ''}" title="Favorite" data-fav="${t.id}">${favSet.has(t.id) ? '♥' : '♡'}</button>
-        <button class="icon-btn" title="Play Next" data-qnext="${t.id}">⤵</button>
+        <button class="icon-btn ${favSet.has(t.id) ? 'active' : ''}" title="Favorite" data-fav="${escapeHtmlAttr(t.id)}">${favSet.has(t.id) ? '♥' : '♡'}</button>
+        <button class="icon-btn" title="Play Next" data-qnext="${escapeHtmlAttr(t.id)}">⤵</button>
         ${showRemove
-          ? `<button class="icon-btn" title="Remove" data-pl-rm="${t.id}">✕</button>`
-          : `<button class="icon-btn" title="Add to Playlist" data-add-pl="${t.id}">＋</button>`}
+          ? `<button class="icon-btn" title="Remove" data-pl-rm="${escapeHtmlAttr(t.id)}">✕</button>`
+          : `<button class="icon-btn" title="Add to Playlist" data-add-pl="${escapeHtmlAttr(t.id)}">＋</button>`}
       </div>
     </div>`
     );
@@ -2737,7 +2737,7 @@ function renderStatsView() {
       <path d="${areaD}" fill="url(#statsAreaGrad)"/>
       <path d="${lineD}" fill="none" stroke="#1ed760" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
       ${pts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${weeklyData[i].count > 0 ? '#1ed760' : 'rgba(255,255,255,0.22)'}" stroke="#0c0c10" stroke-width="1.5"><title>${weeklyData[i].dateStr}: ${weeklyData[i].count} plays</title></circle>`).join('')}
-      ${weeklyData.map((d, i) => `<text x="${pts[i].x.toFixed(1)}" y="${(padT + chartH + 17).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,0.45)" font-family="monospace">${d.label}</text>`).join('')}
+      ${weeklyData.map((d, i) => `<text x="${pts[i].x.toFixed(1)}" y="${(padT + chartH + 17).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,0.45)" font-family="monospace">${escapeHtmlAttr(d.label)}</text>`).join('')}
     </svg>`;
 
   // 35-Day Activity Heatmap
@@ -2782,13 +2782,13 @@ function renderStatsView() {
         const pct = ((a.plays || a.tracks) / maxArtistScore) * 100;
         const rankCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
         return `
-      <div class="stats-rank-card" data-open-artist="${a.name}">
+      <div class="stats-rank-card" data-open-artist="${escapeHtmlAttr(a.name)}">
         <div class="stats-rank-top">
           <div class="stats-rank-num ${rankCls}">${idx + 1}</div>
           <div class="stats-rank-main">
             <div class="stats-rank-title">
-              <span>${a.name}</span>
-              ${a.genre ? `<span class="genre-badge">${a.genre}</span>` : ''}
+              <span>${escapeHtmlAttr(a.name)}</span>
+              ${a.genre ? `<span class="genre-badge">${escapeHtmlAttr(a.genre)}</span>` : ''}
             </div>
           </div>
           <div class="stats-rank-count">${a.plays}</div>
@@ -2817,12 +2817,12 @@ function renderStatsView() {
       .map(({ track, plays }, idx) => {
         const rankCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
         return `
-      <div class="stats-rank-card" data-stat-play="${track.id}">
+      <div class="stats-rank-card" data-stat-play="${escapeHtmlAttr(track.id)}">
         <div class="stats-rank-top">
           <div class="stats-rank-num ${rankCls}">${idx + 1}</div>
           <div class="stats-rank-main">
-            <div class="stats-rank-title">${track.title}</div>
-            <div class="stats-rank-sub">${track.artist}</div>
+            <div class="stats-rank-title">${escapeHtmlAttr(track.title)}</div>
+            <div class="stats-rank-sub">${escapeHtmlAttr(track.artist)}</div>
           </div>
           <div class="stats-rank-count">${plays}</div>
         </div>
@@ -2849,7 +2849,7 @@ function renderStatsView() {
     genresEl.innerHTML = topGenres
       .map(([g, count], idx) => `
       <div class="stats-genre-item">
-        <span class="stats-genre-name" title="${g}">${g}</span>
+        <span class="stats-genre-name" title="${escapeHtmlAttr(g)}">${escapeHtmlAttr(g)}</span>
         <div class="stats-genre-bar"><div style="width:${(count / maxGenre) * 100}%;background:${genreColors[idx % genreColors.length]};"></div></div>
         <span class="stats-genre-val">${count}</span>
       </div>`)
@@ -2866,7 +2866,7 @@ function renderStatsView() {
       const pct = ((count / totalLib) * 100).toFixed(1);
       return `
       <div class="stats-genre-item">
-        <span class="stats-genre-name">${ext}</span>
+        <span class="stats-genre-name">${escapeHtmlAttr(ext)}</span>
         <div class="stats-genre-bar"><div style="width:${pct}%;background:${fmtColors[idx % fmtColors.length]};"></div></div>
         <span class="stats-genre-val">${pct}%</span>
       </div>`;
@@ -3004,10 +3004,10 @@ function renderAutoPlayView() {
     .map((c) => {
       const isSelected = selectedSet.has(c.id);
       return `
-      <div class="track-card ${isSelected ? 'ap-card-selected' : ''}" data-ap-pl="${c.id}" style="position:relative;">
+      <div class="track-card ${isSelected ? 'ap-card-selected' : ''}" data-ap-pl="${escapeHtmlAttr(c.id)}" style="position:relative;">
         ${isSelected ? `<span class="ap-card-badge">ACTIVE</span>` : ''}
-        <div class="track-card-art">${c.cover ? `<img src="${c.cover}" />` : c.icon}</div>
-        <div class="track-card-title">${c.name}</div>
+        <div class="track-card-art">${c.cover ? `<img src="${escapeHtmlAttr(c.cover)}" />` : c.icon}</div>
+        <div class="track-card-title">${escapeHtmlAttr(c.name)}</div>
         <div class="track-card-sub">${c.count} tracks</div>
       </div>`;
     })
@@ -3063,21 +3063,21 @@ function renderQueueView() {
   }
 
   nowEl.innerHTML = `
-    <div class="song-row playing" data-track-id="${current.id}" draggable="true">
+    <div class="song-row playing" data-track-id="${escapeHtmlAttr(current.id)}" draggable="true">
       <span style="font-size:11px;color:var(--accent);text-align:center;">▶</span>
-      <div class="song-thumb">${current.coverUrl ? `<img src="${current.coverUrl}" />` : ICON_NOTE}</div>
+      <div class="song-thumb">${current.coverUrl ? `<img src="${escapeHtmlAttr(current.coverUrl)}" />` : ICON_NOTE}</div>
       <div style="min-width:0;">
-        <div class="song-title">${current.title}${onlineBadgeHtml(current)}</div>
+        <div class="song-title">${escapeHtmlAttr(current.title)}${onlineBadgeHtml(current)}</div>
         <div class="song-meta">
-          <span class="clickable-artist" data-open-artist="${current.artist}">${current.artist}</span>
-          ${current.genre ? `<span class="genre-badge">${current.genre}</span>` : ''}
+          <span class="clickable-artist" data-open-artist="${escapeHtmlAttr(current.artist)}">${escapeHtmlAttr(current.artist)}</span>
+          ${current.genre ? `<span class="genre-badge">${escapeHtmlAttr(current.genre)}</span>` : ''}
         </div>
       </div>
-      <div class="song-album">${current.album ? `<span class="song-album-pill">${current.album}</span>` : ''}</div>
+      <div class="song-album">${current.album ? `<span class="song-album-pill">${escapeHtmlAttr(current.album)}</span>` : ''}</div>
       <div class="song-meta" style="text-align:right;">${formatTime(current.duration)}</div>
       <div class="song-actions">
-        <button class="icon-btn ${favSet.has(current.id) ? 'active' : ''}" title="Favorite" data-fav="${current.id}">${favSet.has(current.id) ? '♥' : '♡'}</button>
-        <button class="icon-btn" title="Add to Playlist" data-add-pl="${current.id}">＋</button>
+        <button class="icon-btn ${favSet.has(current.id) ? 'active' : ''}" title="Favorite" data-fav="${escapeHtmlAttr(current.id)}">${favSet.has(current.id) ? '♥' : '♡'}</button>
+        <button class="icon-btn" title="Add to Playlist" data-add-pl="${escapeHtmlAttr(current.id)}">＋</button>
       </div>
     </div>`;
 
@@ -3117,21 +3117,21 @@ function renderQueueView() {
     listEl.innerHTML = upNext
       .map(
         (t, i) => `
-      <div class="song-row" data-q-abs="${queue.index + 1 + i}" data-track-id="${t.id}" draggable="true">
+      <div class="song-row" data-q-abs="${queue.index + 1 + i}" data-track-id="${escapeHtmlAttr(t.id)}" draggable="true">
         <span style="font-size:12px;color:var(--text-muted);text-align:center;">${i + 1}</span>
-        <div class="song-thumb">${t.coverUrl ? `<img src="${t.coverUrl}" loading="lazy" />` : ICON_NOTE}</div>
+        <div class="song-thumb">${t.coverUrl ? `<img src="${escapeHtmlAttr(t.coverUrl)}" loading="lazy" />` : ICON_NOTE}</div>
         <div style="min-width:0;">
-          <div class="song-title">${t.title}${onlineBadgeHtml(t)}</div>
+          <div class="song-title">${escapeHtmlAttr(t.title)}${onlineBadgeHtml(t)}</div>
           <div class="song-meta">
-            <span class="clickable-artist" data-open-artist="${t.artist}">${t.artist}</span>
-            ${t.genre ? `<span class="genre-badge">${t.genre}</span>` : ''}
+            <span class="clickable-artist" data-open-artist="${escapeHtmlAttr(t.artist)}">${escapeHtmlAttr(t.artist)}</span>
+            ${t.genre ? `<span class="genre-badge">${escapeHtmlAttr(t.genre)}</span>` : ''}
           </div>
         </div>
-        <div class="song-album">${t.album ? `<span class="song-album-pill">${t.album}</span>` : ''}</div>
+        <div class="song-album">${t.album ? `<span class="song-album-pill">${escapeHtmlAttr(t.album)}</span>` : ''}</div>
         <div class="song-meta" style="text-align:right;">${formatTime(t.duration)}</div>
         <div class="song-actions">
-          <button class="icon-btn ${favSet.has(t.id) ? 'active' : ''}" title="Favorite" data-fav="${t.id}">${favSet.has(t.id) ? '♥' : '♡'}</button>
-          <button class="icon-btn" title="Add to Playlist" data-add-pl="${t.id}">＋</button>
+          <button class="icon-btn ${favSet.has(t.id) ? 'active' : ''}" title="Favorite" data-fav="${escapeHtmlAttr(t.id)}">${favSet.has(t.id) ? '♥' : '♡'}</button>
+          <button class="icon-btn" title="Add to Playlist" data-add-pl="${escapeHtmlAttr(t.id)}">＋</button>
           <button class="icon-btn" title="Remove from Queue" data-q-rm="${queue.index + 1 + i}">✕</button>
         </div>
       </div>`
@@ -3261,15 +3261,15 @@ function renderPlaylistView() {
 
   const heroArtEl = document.getElementById('playlist-hero-art');
   if (!isFav && pl.coverUrl) {
-    heroArtEl.innerHTML = `<img class="pl-slide-img active" src="${pl.coverUrl}" />`;
+    heroArtEl.innerHTML = `<img class="pl-slide-img active" src="${escapeHtmlAttr(pl.coverUrl)}" />`;
   } else if (uniqueCovers.length === 0) {
     heroArtEl.innerHTML = isFav ? '♥' : '💿';
   } else if (uniqueCovers.length === 1) {
-    heroArtEl.innerHTML = `<img class="pl-slide-img active" src="${uniqueCovers[0]}" />`;
+    heroArtEl.innerHTML = `<img class="pl-slide-img active" src="${escapeHtmlAttr(uniqueCovers[0])}" />`;
   } else {
     heroArtEl.innerHTML = `
-      <img class="pl-slide-img active" src="${uniqueCovers[0]}" />
-      <img class="pl-slide-img" src="${uniqueCovers[1]}" />
+      <img class="pl-slide-img active" src="${escapeHtmlAttr(uniqueCovers[0])}" />
+      <img class="pl-slide-img" src="${escapeHtmlAttr(uniqueCovers[1])}" />
     `;
     let slideIdx = 0;
     let activeLayer = 0;
@@ -3294,7 +3294,7 @@ function renderPlaylistView() {
 
   const uniqueArtists = [...new Set(tracks.map((t) => t.artist).filter((a) => a && a !== 'Unknown Artist'))].slice(0, 6);
   const featEl = document.getElementById('playlist-featuring');
-  featEl.innerHTML = uniqueArtists.map((a) => `<button class="artist-pill" data-open-artist="${a}">${a}</button>`).join('');
+  featEl.innerHTML = uniqueArtists.map((a) => `<button class="artist-pill" data-open-artist="${escapeHtmlAttr(a)}">${escapeHtmlAttr(a)}</button>`).join('');
   featEl.querySelectorAll('[data-open-artist]').forEach((b) => {
     b.onclick = () => openArtistView(b.dataset.openArtist);
   });
@@ -3409,7 +3409,7 @@ async function openArtistView(artistName) {
   const importedProfile = (state.settings.artistProfiles || {})[norm.replace(/[^a-z0-9]+/g, ' ').trim()];
   if (importedProfile) {
     if (importedProfile.image) {
-      document.getElementById('artist-hero-art').innerHTML = `<img src="${importedProfile.image}" />`;
+      document.getElementById('artist-hero-art').innerHTML = `<img src="${escapeHtmlAttr(importedProfile.image)}" />`;
     }
     if (importedProfile.genre) {
       document.getElementById('artist-hero-meta').textContent = `${importedProfile.genre} · ${localTracks.length} local tracks`;
@@ -3448,7 +3448,7 @@ async function openArtistView(artistName) {
   const totalAlbums = catalog.totalAlbums || catalog.albums.length;
   document.getElementById('artist-hero-meta').textContent = `${catalog.genre || 'Artist'} · ${localTracks.length} local · ${totalSongs} discography songs · ${totalAlbums} albums`;
   if (catalog.artworkUrl) {
-    document.getElementById('artist-hero-art').innerHTML = `<img src="${catalog.artworkUrl}" />`;
+    document.getElementById('artist-hero-art').innerHTML = `<img src="${escapeHtmlAttr(catalog.artworkUrl)}" />`;
   }
 
   const catalogAlbums = catalog.albums;
@@ -3528,9 +3528,9 @@ async function openArtistView(artistName) {
     .map(
       (alb, idx) => `
       <div class="track-card" data-alb-idx="${idx}">
-        <div class="track-card-art">${alb.artworkUrl ? `<img src="${alb.artworkUrl}" />` : '💿'}</div>
-        <div class="track-card-title">${alb.name}</div>
-        <div class="track-card-sub">${alb.year || ''}${alb.trackCount ? ` · ${alb.trackCount} tracks` : ''}</div>
+        <div class="track-card-art">${alb.artworkUrl ? `<img src="${escapeHtmlAttr(alb.artworkUrl)}" />` : '💿'}</div>
+        <div class="track-card-title">${escapeHtmlAttr(alb.name)}</div>
+        <div class="track-card-sub">${escapeHtmlAttr(alb.year || '')}${alb.trackCount ? ` · ${alb.trackCount} tracks` : ''}</div>
       </div>`
     )
     .join('');
@@ -3555,7 +3555,7 @@ async function openArtistView(artistName) {
         if (!menu) return;
         menu.innerHTML = `
           <div class="ctx-item" id="ctx-alb-open">Open Album</div>
-          <div class="ctx-item" id="ctx-alb-dl">⬇ Download Album (${alb.name})</div>
+          <div class="ctx-item" id="ctx-alb-dl">⬇ Download Album (${escapeHtmlAttr(alb.name)})</div>
         `;
         positionContextMenu(menu, e.clientX, e.clientY);
         menu.querySelector('#ctx-alb-open').onclick = () => {
@@ -3582,12 +3582,12 @@ async function openArtistView(artistName) {
       return `
       <div class="song-row" data-cat-idx="${i}">
         <span style="font-size:12px;color:var(--text-muted);text-align:center;">${i + 1}</span>
-        <div class="song-thumb">${ct.artworkUrl ? `<img src="${ct.artworkUrl}" />` : ICON_NOTE}</div>
+        <div class="song-thumb">${ct.artworkUrl ? `<img src="${escapeHtmlAttr(ct.artworkUrl)}" />` : ICON_NOTE}</div>
         <div style="min-width:0;">
-          <div class="song-title">${ct.title}${!localMatch && canStreamCatalog ? onlineBadgeHtml({ isOnline: true }) : ''}</div>
-          <div class="song-meta">${ct.artist} ${ct.genre ? `<span class="genre-badge">${ct.genre}</span>` : ''}</div>
+          <div class="song-title">${escapeHtmlAttr(ct.title)}${!localMatch && canStreamCatalog ? onlineBadgeHtml({ isOnline: true }) : ''}</div>
+          <div class="song-meta">${escapeHtmlAttr(ct.artist)} ${ct.genre ? `<span class="genre-badge">${escapeHtmlAttr(ct.genre)}</span>` : ''}</div>
         </div>
-        <div class="song-meta">${localMatch ? `<span class="song-album-pill" style="border-color:rgba(74,222,128,0.45);color:#4ade80;">IN LIBRARY ✓</span>` : (ct.album || '')}</div>
+        <div class="song-meta">${localMatch ? `<span class="song-album-pill" style="border-color:rgba(74,222,128,0.45);color:#4ade80;">IN LIBRARY ✓</span>` : escapeHtmlAttr(ct.album)}</div>
         <div class="song-meta" style="text-align:right;padding-right:16px;font-family:var(--font-mono);">${formatTime(ct.duration)}</div>
         <div class="song-actions" ${canPlayRow ? 'style="opacity:1;gap:6px;"' : ''}>
           ${canPlayRow ? `<button class="icon-btn" data-cat-play="${i}" title="${localMatch ? 'Play Local' : 'Stream Now'}">▶</button>` : ''}
@@ -3710,7 +3710,7 @@ async function openAlbumView(artistName, albumObj, fallbackTracks = []) {
   const shuffleBtn = document.getElementById('btn-album-shuffle');
   const dlBtn = document.getElementById('btn-album-download');
 
-  artEl.innerHTML = albumObj.artworkUrl ? `<img src="${albumObj.artworkUrl}" />` : '💿';
+  artEl.innerHTML = albumObj.artworkUrl ? `<img src="${escapeHtmlAttr(albumObj.artworkUrl)}" />` : '💿';
   titleEl.textContent = albumObj.name || 'Album';
   metaEl.textContent = `${artistName}${albumObj.year ? ` · ${albumObj.year}` : ''} · Loading tracks…`;
   listEl.innerHTML = `<div style="color:var(--text-secondary);font-size:13px;">Loading album tracks…</div>`;
@@ -3790,10 +3790,10 @@ async function openAlbumView(artistName, albumObj, fallbackTracks = []) {
     return `
       <div class="song-row" data-alb-row="${i}">
         <span style="font-size:12px;color:var(--text-muted);text-align:center;">${i + 1}</span>
-        <div class="song-thumb">${t.coverUrl ? `<img src="${t.coverUrl}" loading="lazy" />` : ICON_NOTE}</div>
+        <div class="song-thumb">${t.coverUrl ? `<img src="${escapeHtmlAttr(t.coverUrl)}" loading="lazy" />` : ICON_NOTE}</div>
         <div style="min-width:0;">
-          <div class="song-title">${t.title}${t.isOnline ? onlineBadgeHtml(t) : ''}</div>
-          <div class="song-meta">${t.artist}${t.genre ? ` <span class="genre-badge">${t.genre}</span>` : ''}</div>
+          <div class="song-title">${escapeHtmlAttr(t.title)}${t.isOnline ? onlineBadgeHtml(t) : ''}</div>
+          <div class="song-meta">${escapeHtmlAttr(t.artist)}${t.genre ? ` <span class="genre-badge">${escapeHtmlAttr(t.genre)}</span>` : ''}</div>
         </div>
         <div class="song-album"><span class="song-album-pill">${t.isOnline ? (canStream ? 'ONLINE' : 'LOCAL ONLY') : 'IN LIBRARY'}</span></div>
         <div class="song-meta" style="text-align:right;padding-right:16px;font-family:var(--font-mono);">${formatTime(t.duration)}</div>
@@ -3861,8 +3861,8 @@ async function bindEqAndVisualizerControls() {
   container.innerHTML = EQ_FREQUENCIES.map(
     (freq, idx) => `
     <div class="eq-band">
-      <span class="eq-db" id="eq-db-${idx}">${state.settings.audio.eqBands[idx]}dB</span>
-      <input type="range" min="-12" max="12" step="0.5" value="${state.settings.audio.eqBands[idx]}" data-eq-idx="${idx}" />
+      <span class="eq-db" id="eq-db-${idx}">${escapeHtmlAttr(state.settings.audio.eqBands[idx])}dB</span>
+      <input type="range" min="-12" max="12" step="0.5" value="${escapeHtmlAttr(state.settings.audio.eqBands[idx])}" data-eq-idx="${idx}" />
       <span class="eq-freq">${freq >= 1000 ? `${freq / 1000}k` : freq}</span>
     </div>`
   ).join('');
@@ -4033,7 +4033,7 @@ async function bindEqAndVisualizerControls() {
       '<option value="favorites">Favorites</option>',
       '<option value="shuffle-all">Shuffle All Songs</option>',
       '<option value="last">Last Played Track</option>',
-      ...pls.map((p) => `<option value="pl:${p.id}">Playlist: ${p.name}</option>`)
+      ...pls.map((p) => `<option value="pl:${escapeHtmlAttr(p.id)}">Playlist: ${escapeHtmlAttr(p.name)}</option>`)
     ].join('');
     autoplaySel.value = state.settings.audio.autoplaySource || 'favorites';
   };
@@ -4049,7 +4049,7 @@ async function bindEqAndVisualizerControls() {
   const customViz = await visualizer.loadCustomVisualizers();
   const allViz = [...BUILTIN_VISUALIZERS, ...customViz];
   const vizSelect = document.getElementById('viz-mode-select');
-  vizSelect.innerHTML = allViz.map((v) => `<option value="${v.id}">${v.name}</option>`).join('');
+  vizSelect.innerHTML = allViz.map((v) => `<option value="${escapeHtmlAttr(v.id)}">${escapeHtmlAttr(v.name)}</option>`).join('');
   vizSelect.value = allViz.some((v) => v.id === state.settings.visualizer.mode)
     ? state.settings.visualizer.mode
     : 'spectrum';
@@ -4213,7 +4213,7 @@ async function bindEqAndVisualizerControls() {
     const outs = devices.filter((d) => d.kind === 'audiooutput');
     const selA = document.getElementById('output-device-a');
     const selB = document.getElementById('output-device-b');
-    const optsHtml = outs.map((d) => `<option value="${d.deviceId}">${d.label || 'Default Output'}</option>`).join('');
+    const optsHtml = outs.map((d) => `<option value="${escapeHtmlAttr(d.deviceId)}">${escapeHtmlAttr(d.label || 'Default Output')}</option>`).join('');
     selA.innerHTML = optsHtml;
     selB.innerHTML = optsHtml;
 
@@ -4389,16 +4389,16 @@ async function bindThemeControls() {
     galleryEl.innerHTML = filtered
       .map(
         (s) => `
-      <button class="skin-card ${currentSkin === s.id ? 'active' : ''}" data-skin-id="${s.id}">
+      <button class="skin-card ${currentSkin === s.id ? 'active' : ''}" data-skin-id="${escapeHtmlAttr(s.id)}">
         <div class="skin-card-head">
-          <span class="skin-cat-tag">${s.category}</span>
+          <span class="skin-cat-tag">${escapeHtmlAttr(s.category)}</span>
           <span class="skin-swatch">
             <span style="background:${s.colors?.[0] || '#050507'};"></span>
             <span style="background:${s.colors?.[1] || '#e50914'};"></span>
           </span>
         </div>
-        <div class="skin-card-name">${s.name}</div>
-        <div class="skin-card-desc">${s.desc || ''}</div>
+        <div class="skin-card-name">${escapeHtmlAttr(s.name)}</div>
+        <div class="skin-card-desc">${escapeHtmlAttr(s.desc || '')}</div>
       </button>`
       )
       .join('');
@@ -4435,7 +4435,7 @@ async function bindThemeControls() {
           const skinObj = customSkins.find((cs) => cs.id === skinId);
           const menu = document.getElementById('context-menu');
           if (!menu) return;
-          menu.innerHTML = `<div class="ctx-item danger" id="ctx-skin-del">Delete Custom Skin (${skinObj?.name || skinId})</div>`;
+          menu.innerHTML = `<div class="ctx-item danger" id="ctx-skin-del">Delete Custom Skin (${escapeHtmlAttr(skinObj?.name || skinId)})</div>`;
           positionContextMenu(menu, e.clientX, e.clientY);
           menu.querySelector('#ctx-skin-del').onclick = async () => {
             menu.classList.add('hidden');
@@ -4544,7 +4544,7 @@ async function bindThemeControls() {
       return `
       <div class="bg-panel-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <div class="setting-label">${p.label}</div>
+          <div class="setting-label">${escapeHtmlAttr(p.label)}</div>
           <div style="display:flex;gap:6px;align-items:center;">
             <select class="input-select" data-bg-fit="${p.key}" title="Image Fit">
               <option value="cover">Cover</option>
@@ -4722,9 +4722,9 @@ function bindGeneralSettings() {
       .map(
         (d) => `
       <div class="hotkey-item">
-        <span class="setting-label">${d.label}</span>
+        <span class="setting-label">${escapeHtmlAttr(d.label)}</span>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button class="hotkey-cap" data-bind-hk="${d.key}" title="Click and press key combo">${formatHotkeyLabel(hk[d.key])}</button>
+          <button class="hotkey-cap" data-bind-hk="${d.key}" title="Click and press key combo">${escapeHtmlAttr(formatHotkeyLabel(hk[d.key]))}</button>
           <button class="icon-btn" style="width:24px;height:24px;" data-clear-hk="${d.key}" title="Clear">✕</button>
         </div>
       </div>`
@@ -4870,7 +4870,7 @@ function showAddToPlaylistMenu(x, y, track) {
       ? `<div class="ctx-item" style="opacity:0.5;cursor:default;">No playlists yet</div>`
       : playlists.map((pl) => {
         const has = pl.trackIds.includes(track.id);
-        return `<div class="ctx-item" data-pick-pl="${pl.id}"><span>${pl.name}</span><span>${has ? '✓' : ''}</span></div>`;
+        return `<div class="ctx-item" data-pick-pl="${escapeHtmlAttr(pl.id)}"><span>${escapeHtmlAttr(pl.name)}</span><span>${has ? '✓' : ''}</span></div>`;
       }).join('')}
   `;
   positionContextMenu(menu, x, y);
@@ -4924,7 +4924,7 @@ function showTrackContextMenu(x, y, track, listContext = state.tracks) {
           <div class="ctx-submenu">
             <div class="ctx-item" id="ctx-batch-new-pl">+ New Playlist</div>
             <div class="ctx-divider"></div>
-            ${playlists.map((pl) => `<div class="ctx-item ctx-batch-add-pl" data-id="${pl.id}"><span>${pl.name}</span></div>`).join('')}
+            ${playlists.map((pl) => `<div class="ctx-item ctx-batch-add-pl" data-id="${escapeHtmlAttr(pl.id)}"><span>${escapeHtmlAttr(pl.name)}</span></div>`).join('')}
           </div>
         </div>
         <div class="ctx-item" id="ctx-batch-fav">♥ Favorite Selected</div>
@@ -5014,14 +5014,14 @@ function showTrackContextMenu(x, y, track, listContext = state.tracks) {
       <div class="ctx-submenu">
         <div class="ctx-item" id="ctx-new-pl">+ New Playlist</div>
         <div class="ctx-divider"></div>
-        ${playlists.map((pl) => `<div class="ctx-item ctx-add-pl" data-id="${pl.id}"><span>${pl.name}</span><span>${pl.trackIds.includes(track.id) ? '✓' : ''}</span></div>`).join('')}
+        ${playlists.map((pl) => `<div class="ctx-item ctx-add-pl" data-id="${escapeHtmlAttr(pl.id)}"><span>${escapeHtmlAttr(pl.name)}</span><span>${pl.trackIds.includes(track.id) ? '✓' : ''}</span></div>`).join('')}
       </div>
     </div>
     ${inPlaylists.length > 0 ? `
       <div class="ctx-item has-sub danger">
         <span>Remove from Playlist</span><span>▸</span>
         <div class="ctx-submenu">
-          ${inPlaylists.map((pl) => `<div class="ctx-item danger ctx-rm-pl" data-id="${pl.id}">${pl.name}</div>`).join('')}
+          ${inPlaylists.map((pl) => `<div class="ctx-item danger ctx-rm-pl" data-id="${escapeHtmlAttr(pl.id)}">${escapeHtmlAttr(pl.name)}</div>`).join('')}
         </div>
       </div>` : ''}
     ${isPlaylistView ? `<div class="ctx-item danger" id="ctx-rm-current-pl">Remove from This Playlist</div>` : ''}
@@ -5173,7 +5173,7 @@ function showPlaylistContextMenu(x, y, playlistId) {
           <div class="ctx-item" id="ctx-pl-new-fld">+ New Folder</div>
           <div class="ctx-item" data-move-fld="">Ungrouped</div>
           <div class="ctx-divider"></div>
-          ${folders.map((f) => `<div class="ctx-item" data-move-fld="${f.id}"><span>${f.name}</span><span>${pl.folderId === f.id ? '✓' : ''}</span></div>`).join('')}
+          ${folders.map((f) => `<div class="ctx-item" data-move-fld="${escapeHtmlAttr(f.id)}"><span>${escapeHtmlAttr(f.name)}</span><span>${pl.folderId === f.id ? '✓' : ''}</span></div>`).join('')}
         </div>
       </div>
       <div class="ctx-item" id="ctx-pl-top">Send to Top</div>
@@ -5351,6 +5351,7 @@ function escapeHtmlAttr(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }

@@ -15,7 +15,6 @@ class UnlockLoader {
     const candidates = [
       process.env.PORTABLE_EXECUTABLE_DIR,
       path.dirname(process.execPath),
-      process.cwd(),
       userDataDir,
       appRoot
     ].filter(Boolean);
